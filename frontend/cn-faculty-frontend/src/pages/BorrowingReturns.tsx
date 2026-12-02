@@ -1,0 +1,12 @@
+import { useState } from 'react'
+import { ArrowDownLeft, ArrowUpRight, Search } from 'lucide-react'
+import StatusBadge from '../components/StatusBadge'
+import { initialLoans } from '../data/mockData'
+export default function BorrowingReturns(){
+ const [q,setQ]=useState('')
+ const rows=initialLoans.filter(x=>(x.item+x.borrower+x.roll+x.id).toLowerCase().includes(q.toLowerCase()))
+ return <div className="page"><div className="page-heading"><div><p className="eyebrow">TRANSACTION MANAGEMENT</p><h1>Borrowing & Returns</h1><p className="muted">Issue equipment to students and record returned items.</p></div></div>
+ <div className="stats-grid compact-stats"><div className="mini-stat"><span>Active loans</span><b>42</b></div><div className="mini-stat"><span>Due today</span><b>6</b></div><div className="mini-stat"><span>Overdue</span><b className="danger-text">4</b></div></div>
+ <div className="operation-grid"><section className="panel operation-card"><div className="operation-icon issue"><ArrowUpRight/></div><h3>Issue equipment</h3><p className="muted">Create a borrowing transaction for a student.</p><button className="primary-btn" onClick={()=>window.alert('Issue workflow UI placeholder. Connect to the verified checkout API.')}>Start issue</button></section><section className="panel operation-card"><div className="operation-icon return"><ArrowDownLeft/></div><h3>Record a return</h3><p className="muted">Record equipment returned to the laboratory.</p><button className="secondary-btn" onClick={()=>window.alert('Return workflow UI placeholder. Connect to the verified return API.')}>Process return</button></section></div>
+ <div className="panel"><div className="panel-heading"><div><h3>Borrowing records</h3><p className="muted">Recent and active transactions</p></div><label className="search-box compact-search"><Search size={16}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search transactions..."/></label></div><div className="table-wrap"><table><thead><tr><th>Transaction</th><th>Equipment</th><th>Borrower</th><th>Roll number</th><th>Issued</th><th>Due date</th><th>Status</th></tr></thead><tbody>{rows.map(x=><tr key={x.id}><td className="code">{x.id}</td><td><b>{x.item}</b></td><td>{x.borrower}</td><td>{x.roll}</td><td>{x.issued}</td><td>{x.due}</td><td><StatusBadge status={x.status}/></td></tr>)}</tbody></table>{rows.length===0&&<div className="empty-state">No transactions found.</div>}</div></div></div>
+}

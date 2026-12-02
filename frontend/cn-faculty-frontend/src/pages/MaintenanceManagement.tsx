@@ -1,0 +1,12 @@
+import { useState } from 'react'
+import { Plus, Wrench } from 'lucide-react'
+import StatusBadge from '../components/StatusBadge'
+import { initialMaintenance } from '../data/mockData'
+export default function MaintenanceManagement(){
+ const [show,setShow]=useState(false)
+ return <div className="page"><div className="page-heading"><div><p className="eyebrow">EQUIPMENT CARE</p><h1>Maintenance Management</h1><p className="muted">Track faults, repairs and equipment service history.</p></div><button className="primary-btn" onClick={()=>setShow(!show)}><Plus size={17}/> New maintenance request</button></div>
+ {show&&<div className="panel inline-form"><h3>New maintenance request</h3><div className="form-grid"><label className="field">Equipment ID<input placeholder="e.g. EQ-004"/></label><label className="field">Priority<select><option>Medium</option><option>Low</option><option>High</option><option>Critical</option></select></label><label className="field full">Issue description<textarea rows={3} placeholder="Describe the fault or service required..."/></label></div><p className="muted">Prototype only — connect this form to the maintenance API to create a real request.</p><button className="secondary-btn" onClick={()=>setShow(false)}>Close form</button></div>}
+ <div className="stats-grid compact-stats"><div className="mini-stat"><span>Open requests</span><b>8</b></div><div className="mini-stat"><span>In progress</span><b>5</b></div><div className="mini-stat"><span>Completed this month</span><b>12</b></div></div>
+ <div className="panel"><div className="panel-heading"><div><h3>Maintenance requests</h3><p className="muted">Current equipment service queue</p></div><span className="subtle-tag">Sample records</span></div><div className="table-wrap"><table><thead><tr><th>Request ID</th><th>Equipment</th><th>Issue</th><th>Reported</th><th>Priority</th><th>Status</th></tr></thead><tbody>{initialMaintenance.map(x=><tr key={x.id}><td className="code">{x.id}</td><td><b>{x.item}</b></td><td>{x.issue}</td><td>{x.reported}</td><td><StatusBadge status={x.priority}/></td><td><StatusBadge status={x.status}/></td></tr>)}</tbody></table></div></div>
+ <div className="panel info-panel"><Wrench size={19}/><div><b>Maintenance workflow</b><p className="muted">A typical request moves through Pending → In Progress → Completed. Equipment should only return to Available after an authorized service update.</p></div></div></div>
+}

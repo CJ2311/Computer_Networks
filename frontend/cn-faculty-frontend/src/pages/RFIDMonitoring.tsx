@@ -1,0 +1,10 @@
+import { Activity, RadioTower, RefreshCw, Wifi } from 'lucide-react'
+import StatusBadge from '../components/StatusBadge'
+import { initialScans } from '../data/mockData'
+export default function RFIDMonitoring(){
+ return <div className="page"><div className="page-heading"><div><p className="eyebrow">HARDWARE INTEGRATION</p><h1>RFID Scanner Monitoring</h1><p className="muted">Monitor scanner activity and review RFID tag reads.</p></div><button className="secondary-btn" onClick={()=>window.location.reload()}><RefreshCw size={16}/> Refresh view</button></div>
+ <div className="scanner-status-panel"><div className="scanner-large"><RadioTower size={30}/></div><div className="scanner-info"><span className="live-pill"><i/> Demo status</span><h2>RFID Scanner</h2><p>ESP32 + RC522 · Lab scanner</p><small>Live connectivity must be supplied by the backend.</small></div><div className="connection"><Wifi size={18}/><b>Not connected</b><small>Awaiting backend integration</small></div></div>
+ <div className="stats-grid compact-stats"><div className="mini-stat"><span>Scans shown</span><b>3</b></div><div className="mini-stat"><span>Recognized tags</span><b>2</b></div><div className="mini-stat"><span>Unregistered tags</span><b>1</b></div></div>
+ <div className="panel"><div className="panel-heading"><div><h3>Recent scan events</h3><p className="muted">Illustrative RFID scan history</p></div><span className="subtle-tag">Mock data</span></div><div className="table-wrap"><table><thead><tr><th>RFID UID</th><th>Equipment</th><th>Result</th><th>Scan time</th></tr></thead><tbody>{initialScans.map((x,i)=><tr key={i}><td className="code">{x.uid}</td><td><b>{x.item}</b></td><td><StatusBadge status={x.result}/></td><td>{x.time}</td></tr>)}</tbody></table></div></div>
+ <div className="panel info-panel"><Activity size={19}/><div><b>Expected scanner flow</b><p className="muted">The ESP32 reads a tag using the RC522, sends the UID to the authenticated scanner endpoint, and the backend validates the tag and records the event. The frontend displays the resulting event; it must not directly trust a tag read as proof of a checkout or return.</p></div></div></div>
+}
