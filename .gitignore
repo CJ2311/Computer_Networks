@@ -62,3 +62,4 @@ dist/
 /arduino/sketch_nov19a/scanner_config.local.h
 
 .venv312/
+frontend/cn-faculty-frontend/node_modules/
