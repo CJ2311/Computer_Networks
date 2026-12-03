@@ -1,0 +1,246 @@
+[33mcommit 132f6c41ec045a35c85a90f589c0e007f98bada0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Wed Dec 2 13:59:36 2026 +0530
+
+    Cleaned Frontend
+
+[33mcommit 3b3c8a50aa3e52e1cbef2971935f55d347e83677[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Wed Dec 2 13:58:37 2026 +0530
+
+    Cleaned Frontend
+
+[33mcommit cc4ffdd0a99ada12b20826f1300fbdde58f5ba6e[m
+Author: CJ2311 <chrisjohnson.gns@gmail.com>
+Date:   Wed Dec 2 11:15:19 2026 +0530
+
+    frontend draft 1
+
+[33mcommit 8dce8682870fedc8969bc4dd182916e24a70f520[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Nov 21 17:47:51 2026 +0530
+
+    chore: add ESP32 firmware and hardware integration documentation
+
+[33mcommit 11980eafe6dc64f9ed8c17eb6fc26f9da3736fa4[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Nov 21 17:16:39 2026 +0530
+
+    feat(backend): complete inventory, NFC workflows, security tests and handover
+
+[33mcommit e8e8f10675f893195819e4645d0fc88d3ee52215[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Thu Nov 19 16:31:03 2026 +0530
+
+    Test run on the hardware
+
+[33mcommit 94564fc53750432098ae4cef385df464f0ad6527[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Tue Nov 10 18:21:17 2026 +0530
+
+    A few changes
+
+[33mcommit 91739e6c2bf7b6a38db1c04c22bba164062207f4[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Tue Nov 10 10:28:43 2026 +0530
+
+    Add asset filtering and search with integration tests
+
+[33mcommit 2ee3a4b5efcd91cd9ad8b8af64c77286bc3b6419[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 9 13:57:36 2026 +0530
+
+    Add inventory reporting and analytics APIs
+
+[33mcommit 22e5b520029e106a8a8ffc6a111aaefcb1709814[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 9 11:03:44 2026 +0530
+
+    Add missing equipment reporting and reconciliation workflows
+
+[33mcommit 5e76b3e52d48da45b754d21fc0e1d2328b4cec40[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sun Nov 8 21:40:27 2026 +0530
+
+    Make PostgreSQL connection host and port configurable
+
+[33mcommit dcca51d84ac88449535605dc6808d7b114d5c536[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sun Nov 8 21:00:24 2026 +0530
+
+    Complete and verify inventory management backend
+
+[33mcommit 1cd1e80da4517680a892a5e807c5b546e05e5ca9[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sun Nov 8 18:39:35 2026 +0530
+
+    Add isolated NFC deployment infrastructure and integration tests
+
+[33mcommit 2da5b8580a080c5bce34f81ccf8995d922195ec1[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Nov 7 15:41:29 2026 +0530
+
+    Implement secure NFC inventory auditing with PostgreSQL integrity safeguards
+
+[33mcommit 394f4764f69f1e05aa749ef7b1f5a0f8504386e8[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Nov 7 12:15:33 2026 +0530
+
+    Begin UI Devlopment
+
+[33mcommit 7cd6636a2cde00e8ae918602a39bb4a2c81b6063[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Fri Nov 6 17:24:32 2026 +0530
+
+    Add maintenance API endpoints and PostgreSQL integration tests
+
+[33mcommit 9df9079718b8f121d4f4f2eb3503e968045628a9[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Fri Nov 6 14:18:38 2026 +0530
+
+    Add OpenAPI specification for frontend integration
+
+[33mcommit 2422b281f9616db6772321eb585074e6cf6b4567[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Fri Nov 6 14:15:25 2026 +0530
+
+    Add secure environment-configurable CORS middleware and tests
+
+[33mcommit ce6a4c9ae1addbb18ed08cc060c9919cd24c0199[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Fri Nov 6 13:11:28 2026 +0530
+
+    feat: add secure equipment and asset metadata updates
+
+[33mcommit d997a4d41675c402e27a98523c94a073cc667d88[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Fri Nov 6 02:37:05 2026 +0530
+
+    Test for Phase 4
+
+[33mcommit 0b880d1926e9c5d9084513e5a78ca4790cf62389[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Thu Nov 5 18:28:29 2026 +0530
+
+    Fix maintenance trigger assertion for checkout snapshots
+
+[33mcommit d7c908c5f1474e43e3596219c141edc4879c291e[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Wed Nov 4 21:13:46 2026 +0530
+
+    Phase 4A: Add checkout identifier snapshots and metadata update test contracts
+
+[33mcommit 3ef262b2f109fecd076ed678b0b6e823bb86d763[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Wed Nov 4 19:47:19 2026 +0530
+
+    Phase 4A: Add registration tests and harden equipment and asset registration
+
+[33mcommit 377034a1fdb4fa860558094034d994c59dc8e638[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Wed Nov 4 18:21:15 2026 +0530
+
+    Document inventory transaction session lifecycle
+
+[33mcommit 5a3628aa6a9aecb7d7499fe973a9e8163a26975d[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Tue Nov 3 21:31:37 2026 +0530
+
+    Phase 3 in progress
+
+[33mcommit 41120f0394198ded249150c18e830a161663272b[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Tue Nov 3 19:21:18 2026 +0530
+
+    Implement maintenance business logic with lifecycle and audit safeguards
+
+[33mcommit c6a964a6e080838cc1f4acabec9a80d6a0fa95ac[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Tue Nov 3 18:02:20 2026 +0530
+
+    Implement maintenance database foundation with audit safeguards
+
+[33mcommit 5b974b57687412f6689ffd705cfc1f2a07adeaaa[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 2 21:02:20 2026 +0530
+
+    Implement borrowing history and overdue tracking with access controls
+
+[33mcommit 09a85bc03e1a964f6e18a6791ec06c0749f61597[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 2 20:29:50 2026 +0530
+
+    Implement transactional equipment returns with comprehensive tests
+
+[33mcommit c5219b04195b74cba32a1d8c296e8561ae2a3418[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 2 19:56:52 2026 +0530
+
+    Changes_1
+
+[33mcommit 1cf33487d80a45771461fcd42cd91119a3f8aacc[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Nov 2 19:13:15 2026 +0530
+
+    Save for security
+
+[33mcommit 30df4dc59f5118929515b5465b8dff445716fd79[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sun Nov 1 13:13:53 2026 +0530
+
+    NFC Read
+
+[33mcommit 04ec3dca821b7da50d6360576e0bd897e63a12d8[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Oct 31 21:22:11 2026 +0530
+
+    Fix warnings and Add requirements.txt
+
+[33mcommit 5b5d905f37f95b4c6d34964d720bcf64dec7a058[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Oct 31 21:19:35 2026 +0530
+
+    Autherization
+
+[33mcommit d69a3780efafd2312a0d356e792991067f091294[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Oct 31 10:27:22 2026 +0530
+
+    Add equipment inventory backend, database models, and migrations
+
+[33mcommit 4c61bdb8777606f0b852a5df4ab413a7ed53ae93[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Sat Oct 31 09:10:23 2026 +0530
+
+    Make directories and database
+
+[33mcommit bd46d23ecf5b240aba8f4f85efaf7a2108e95e36[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Oct 5 18:01:15 2026 +0530
+
+    Initial Commit
+
+[33mcommit 59d9ef4fa68c902411fdc2aa734adfc63aefdcbe[m
+Author: Senzar36 <anirudhdhamodaran107@gmail.com>
+Date:   Mon Oct 5 17:59:32 2026 +0530
+
+    Change from Rust to Python
+
+[33mcommit 0740b03c9d7ec0aece1f10547b1f16c8feb50c2f[m
+Merge: c5f9972 93b4477
+Author: CJ2311 <chrisjohnson.gns@gmail.com>
+Date:   Mon Oct 5 14:48:49 2026 +0530
+
+    Merge remote main branch
+
+[33mcommit c5f99729377c9e79c8bbedf07c51eaeba4a0640b[m
+Author: CJ2311 <chrisjohnson.gns@gmail.com>
+Date:   Mon Oct 5 14:44:38 2026 +0530
+
+    Initial Commit
+
+[33mcommit 93b447759c5d7656ce7e5ca2dd7c3e030653aec9[m
+Author: CJ2311 <chrisjohnson.gns@gmail.com>
+Date:   Mon Oct 5 14:28:38 2026 +0530
+
+    Initial commit
