@@ -1,9 +1,9 @@
-import { NavLink } from 'react-router-dom'
+﻿import { NavLink } from 'react-router-dom'
 import { Activity, LayoutDashboard, Package, PackagePlus, ArrowLeftRight, Wrench, RadioTower, Network, X } from 'lucide-react'
 const links = [
   {to:'/',label:'Dashboard',icon:LayoutDashboard},
   {to:'/inventory',label:'Equipment Inventory',icon:Package},
-  {to:'/registration',label:'Equipment Registration',icon:PackagePlus},
+  {to:'/register',label:'Equipment Registration',icon:PackagePlus},
   {to:'/borrowing',label:'Borrowing & Returns',icon:ArrowLeftRight},
   {to:'/maintenance',label:'Maintenance Management',icon:Wrench},
   {to:'/rfid',label:'RFID Monitoring',icon:RadioTower},
@@ -19,3 +19,4 @@ export default function Sidebar({open,onClose}:{open:boolean;onClose:()=>void}) 
     </aside>
   </>
 }
+

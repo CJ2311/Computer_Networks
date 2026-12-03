@@ -1,3 +1,4 @@
+
 # ==========================
 # Python
 # ==========================
@@ -10,6 +11,7 @@ __pycache__/
 .venv/
 venv/
 env/
+.venv312/
 
 # ==========================
 # Environment variables
@@ -58,8 +60,11 @@ build/
 dist/
 *.egg-info/
 
+# ==========================
+# Frontend dependencies and generated files
+# ==========================
+node_modules/
+*.tsbuildinfo
+
 # Local ESP32 credentials
 /arduino/sketch_nov19a/scanner_config.local.h
-
-.venv312/
-frontend/cn-faculty-frontend/node_modules/
