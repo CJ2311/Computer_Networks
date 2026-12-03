@@ -31,7 +31,12 @@ app.add_middleware(
     allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH"],
-    allow_headers=["Authorization", "Content-Type", "X-Scan-Session-Token"],
+    allow_headers=[
+    "Authorization",
+    "Content-Type",
+    "X-Scan-Session-Token",
+    "X-Dev-User",
+],
 )
 app.add_middleware(RequestSizeLimitMiddleware, max_body_bytes=get_max_request_body_bytes(),
                    allowed_origins=allowed_origins, path_limits={"/device-scans": 2048})

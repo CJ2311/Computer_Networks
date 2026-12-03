@@ -13,6 +13,8 @@ import {
   type Equipment,
 } from "../data/mockData";
 
+import { equipmentAPI, assetAPI } from "../services/api";
+
 export interface Loan {
   id: string;
   itemId: string;
@@ -43,9 +45,18 @@ interface InventoryContextType {
   equipment: Equipment[];
   loans: Loan[];
   maintenanceRequests: MaintenanceRequest[];
+
+  loading: boolean;
+  error: string | null;
+  refreshEquipment: () => Promise<void>;
+
   addEquipment: (item: Omit<Equipment, "id" | "status">) => void;
-  updateEquipment: (id: string, changes: Partial<Omit<Equipment, "id">>) => void;
+  updateEquipment: (
+    id: string,
+    changes: Partial<Omit<Equipment, "id">>
+  ) => void;
   deleteEquipment: (id: string) => void;
+
   issueEquipment: (data: {
     itemId: string;
     borrower: string;
@@ -53,16 +64,21 @@ interface InventoryContextType {
     quantity: number;
     due: string;
   }) => void;
+
   returnEquipment: (loanId: string) => void;
+
   addMaintenanceRequest: (data: {
     itemId: string;
     issue: string;
     priority: MaintenancePriority;
   }) => void;
-  updateMaintenanceStatus: (id: string, status: MaintenanceStatus) => void;
+
+  updateMaintenanceStatus: (
+    id: string,
+    status: MaintenanceStatus
+  ) => void;
 }
 
-const INVENTORY_KEY = "cn_demo_inventory";
 const LOANS_KEY = "cn_demo_loans";
 const MAINTENANCE_KEY = "cn_demo_maintenance";
 
@@ -86,15 +102,13 @@ function getActiveQuantity(loans: Loan[], itemId: string) {
 }
 
 export function InventoryProvider({ children }: { children: ReactNode }) {
-  const [equipment, setEquipment] = useState<Equipment[]>(() => {
-    try {
-      const saved = localStorage.getItem(INVENTORY_KEY);
-      return saved ? JSON.parse(saved) : initialEquipment;
-    } catch {
-      return initialEquipment;
-    }
-  });
+  // Equipment is now loaded from the backend.
+  const [equipment, setEquipment] = useState<Equipment[]>([]);
 
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  // Existing demo loan data is temporarily preserved.
   const [loans, setLoans] = useState<Loan[]>(() => {
     try {
       const saved = localStorage.getItem(LOANS_KEY);
@@ -104,8 +118,6 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
       return initialLoans.map((loan) => {
         const item = initialEquipment.find((x) => x.name === loan.item);
 
-        // The sample Digital Multimeter is already under maintenance.
-        // Its sample borrowing transaction is therefore treated as returned.
         const underMaintenance = item?.status === "Maintenance";
 
         return {
@@ -113,10 +125,10 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
           itemId: item?.id || "",
           quantity: 1,
           status: underMaintenance
-            ? "Returned" as const
+            ? ("Returned" as const)
             : loan.status === "Overdue"
-              ? "Overdue" as const
-              : "Issued" as const,
+              ? ("Overdue" as const)
+              : ("Issued" as const),
           ...(underMaintenance ? { returned: getTodayISO() } : {}),
         };
       });
@@ -125,6 +137,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     }
   });
 
+  // Existing demo maintenance data is temporarily preserved.
   const [maintenanceRequests, setMaintenanceRequests] =
     useState<MaintenanceRequest[]>(() => {
       try {
@@ -147,39 +160,71 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
       }
     });
 
-  // Repair any conflicting records left over from an earlier demo version.
+  // Fetch actual equipment and stock information from FastAPI.
+
+async function refreshEquipment() {
+  try {
+    setLoading(true);
+    setError(null);
+
+    const backendEquipment = await equipmentAPI.getAll();
+
+    // Fetch registered individual assets once.
+    const backendAssets = await assetAPI.getAll();
+
+    const equipmentWithStock = await Promise.all(
+      backendEquipment.map(async (item) => {
+        let quantity = 0;
+
+        if (item.tracking_type === "INDIVIDUAL") {
+          // Count all registered assets, regardless of availability.
+          quantity = backendAssets.filter(
+            (asset) => asset.equipment_id === item.id
+          ).length;
+        } else if (item.tracking_type === "QUANTITY") {
+          try {
+            const stock = await equipmentAPI.getStock(item.id);
+            quantity = stock.quantity;
+          } catch (stockError) {
+            console.error(
+              `Could not fetch stock for ${item.name}:`,
+              stockError
+            );
+          }
+        }
+
+        return {
+          id: item.id,
+          name: item.name,
+          category: item.category,
+          rfid: "",
+          location: item.default_location,
+          status: "Available" as const,
+          quantity,
+        };
+      })
+    );
+
+    setEquipment(equipmentWithStock);
+  } catch (err) {
+    console.error("Failed to fetch equipment:", err);
+
+    setError(
+      err instanceof Error
+        ? err.message
+        : "Unable to connect to the backend."
+    );
+  } finally {
+    setLoading(false);
+  }
+}
+
+  // Load equipment when the provider starts.
   useEffect(() => {
-    const maintenanceItemIds = new Set(
-      maintenanceRequests
-        .filter((request) => request.status !== "Completed")
-        .map((request) => request.itemId)
-    );
+    void refreshEquipment();
+  }, []);
 
-    setLoans((current) =>
-      current.map((loan) =>
-        maintenanceItemIds.has(loan.itemId) && loan.status !== "Returned"
-          ? {
-              ...loan,
-              status: "Returned",
-              returned: getTodayISO(),
-            }
-          : loan
-      )
-    );
-
-    setEquipment((current) =>
-      current.map((item) =>
-        maintenanceItemIds.has(item.id)
-          ? { ...item, status: "Maintenance" }
-          : item
-      )
-    );
-  }, []); // Run once when the demo provider starts.
-
-  useEffect(() => {
-    localStorage.setItem(INVENTORY_KEY, JSON.stringify(equipment));
-  }, [equipment]);
-
+  // Persist demo loans and maintenance locally for now.
   useEffect(() => {
     localStorage.setItem(LOANS_KEY, JSON.stringify(loans));
   }, [loans]);
@@ -191,6 +236,8 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     );
   }, [maintenanceRequests]);
 
+  // Add equipment locally for now.
+  // This will be connected to POST /equipment in a later step.
   function addEquipment(item: Omit<Equipment, "id" | "status">) {
     const newItem: Equipment = {
       ...item,
@@ -201,6 +248,8 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     setEquipment((current) => [...current, newItem]);
   }
 
+  // Update equipment locally for now.
+  // This will later use PATCH /equipment/{id}.
   function updateEquipment(
     id: string,
     changes: Partial<Omit<Equipment, "id">>
@@ -225,6 +274,8 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  // Delete is still local-only.
+  // The backend currently does not expose a DELETE equipment endpoint.
   function deleteEquipment(id: string) {
     const hasActiveLoan = loans.some(
       (loan) => loan.itemId === id && loan.status !== "Returned"
@@ -432,7 +483,10 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
 
     if (!request) throw new Error("Maintenance request not found.");
 
-    if (status !== "Completed" && getActiveQuantity(loans, request.itemId) > 0) {
+    if (
+      status !== "Completed" &&
+      getActiveQuantity(loans, request.itemId) > 0
+    ) {
       throw new Error(
         "Return all borrowed units before reopening maintenance."
       );
@@ -485,6 +539,9 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
         equipment,
         loans,
         maintenanceRequests,
+        loading,
+        error,
+        refreshEquipment,
         addEquipment,
         updateEquipment,
         deleteEquipment,
