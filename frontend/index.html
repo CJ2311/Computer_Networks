@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>LabOps — Inventory Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loading-bar hidden" id="loadingBar"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">L</div><div><strong>LabOps</strong><small>INVENTORY CONTROL</small></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-item" data-page="dashboard"><span>▦</span> Overview</button>
+      <button class="nav-item" data-page="live"><span>◉</span> Live scanning</button>
+      <button class="nav-item" data-page="equipment"><span>▤</span> Equipment</button>
+      <button class="nav-item" data-page="assets"><span>⌁</span> NFC assets</button>
+      <button class="nav-item" data-page="students"><span>♙</span> Students</button>
+      <button class="nav-item" data-page="borrowings"><span>⇄</span> Borrowing</button>
+      <button class="nav-item" data-page="returns"><span>↩</span> Returns</button>
+      <button class="nav-item" data-page="maintenance"><span>⚒</span> Maintenance</button>
+      <button class="nav-item" data-page="audits"><span>◎</span> Inventory audits</button>
+      <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      <button class="nav-item" data-page="scanners"><span>⌖</span> Scanners</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection-card"><span class="pulse" id="connectionPulse"></span><div><b id="connectionTitle">Not connected</b><small id="connectionText">Connect to the backend</small></div></div>
+      <button class="nav-item settings-link" id="openSettings"><span>⚙</span> Connection</button>
+      <div class="sidebar-foot">LAB OPERATIONS <span>v2.0</span></div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      <div class="crumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+      <div class="top-actions"><span class="mode-pill" id="modePill">OFFLINE</span><span class="user-name" id="userName"></span><button class="avatar" id="userBadge" title="Current staff user">?</button></div>
+    </header>
+    <section class="content">
+      <div class="page-heading"><div><p class="eyebrow" id="pageEyebrow">LABORATORY OPERATIONS</p><h1 id="pageTitle">Overview</h1><p id="pageDescription"></p></div><div class="heading-actions"><span class="refresh-note" id="refreshNote"></span><button class="btn btn-quiet" id="refreshBtn">↻ Refresh</button></div></div>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <div id="pageContent"></div>
+      <footer class="page-footer"><span>LabOps · Laboratory Inventory Management</span><span>NFC tags identify equipment; staff authorization controls every action.</span></footer>
+    </section>
+  </main>
+</div>
+
+<!-- Connection settings -->
+<div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal">
+    <div class="modal-head"><div><p class="eyebrow">CONNECTION</p><h2 id="settingsTitle">Connect to the backend</h2></div><button class="icon-btn" data-close="settingsModal" aria-label="Close">×</button></div>
+    <p class="modal-copy">Enter the backend address and how you sign in. When the dashboard is opened from the backend (…/dashboard/), the address is filled in automatically.</p>
+    <label>Backend address<input id="apiUrl" type="url" placeholder="http://127.0.0.1:8000"></label>
+    <label>Sign-in method
+      <select id="authMode"><option value="dev">Development staff ID (this computer only)</option><option value="bearer">Access token</option></select>
+    </label>
+    <label><span id="credentialLabel">Staff ID</span><input id="apiCredential" type="text" autocomplete="off" placeholder="DEV-FACULTY"></label>
+    <div class="security-note">Development sign-in only works when the browser runs on the same computer as the backend. Access tokens are kept in memory only and are cleared when the page is closed.</div>
+    <div class="modal-actions"><button class="btn btn-primary" id="connectBtn">Connect and verify</button></div>
+    <p class="form-message" id="connectionMessage"></p>
+  </div>
+</div>
+
+<!-- Generic dialog used for details, edits, confirmations and one-time secrets -->
+<div class="modal-backdrop hidden" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="modal modal-wide">
+    <div class="modal-head"><div><p class="eyebrow" id="dialogEyebrow"></p><h2 id="dialogTitle"></h2></div><button class="icon-btn" data-close="dialog" aria-label="Close">×</button></div>
+    <div id="dialogBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

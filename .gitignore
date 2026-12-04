@@ -1,0 +1,64 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ==========================
+# Environment variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# IDE and editor
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# Testing and coverage
+# ==========================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================
+# Logs and temporary files
+# ==========================
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Local databases
+# ==========================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================
+# Build artifacts
+# ==========================
+build/
+dist/
+*.egg-info/
+
+# Local ESP32 credentials
+/arduino/sketch_nov19a/scanner_config.local.h
+
+.venv312/
