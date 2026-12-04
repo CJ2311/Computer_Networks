@@ -87,7 +87,6 @@ class QuantityLoanPage(BaseModel):
     limit: int
     offset: int
     has_more: bool
-<<<<<<< HEAD
 
 
 class StaffSummaryResponse(BaseModel):
@@ -96,5 +95,3 @@ class StaffSummaryResponse(BaseModel):
     college_id: str
     full_name: str
     role: str
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

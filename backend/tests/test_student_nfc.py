@@ -222,15 +222,10 @@ def test_main_and_application_revision_graphs_are_joined_without_rewriting_histo
     config = Config(str(root / 'alembic_nfc_application.ini'))
     graph = ScriptDirectory.from_config(config)
     assert graph.get_heads() == [HEAD]
-<<<<<<< HEAD
     assert HEAD == 'a1f3c5e7b902'
     assert graph.get_revision(HEAD).down_revision == 'd7e2f9a410bc'
     assert graph.get_revision('d7e2f9a410bc').down_revision == 'f6c1a8d420be'
     assert graph.get_revision('f6c1a8d420be').down_revision == 'a9c2e4f610bd'
-=======
-    assert HEAD == 'f6c1a8d420be'
-    assert graph.get_revision(HEAD).down_revision == 'a9c2e4f610bd'
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     assert set(graph.get_revision('a9c2e4f610bd').down_revision) == {'c3a7e9b120df', 'e4b7c9d210af'}
     assert graph.get_revision('e4b7c9d210af').down_revision == 'd6f2b8a931c0'
     revisions = {item.revision for item in graph.walk_revisions()}

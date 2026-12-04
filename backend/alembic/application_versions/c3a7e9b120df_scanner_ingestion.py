@@ -159,11 +159,7 @@ def upgrade():
         op.execute(f"REVOKE ALL ON FUNCTION {qualified} FROM PUBLIC,inventory_app,inventory_migrator,inventory_metadata_audit_writer")
         op.execute(f"ALTER FUNCTION {qualified} OWNER TO {OWNER}")
         op.execute(f"GRANT EXECUTE ON FUNCTION {qualified} TO inventory_app")
-<<<<<<< HEAD
     from backend.alembic.scanner_safety_legacy import verify_scanner_staging
-=======
-    from backend.alembic.scanner_safety import verify_scanner_staging
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     verify_scanner_staging(c, q)
 
 

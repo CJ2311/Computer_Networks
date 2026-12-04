@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 # ==========================
 # Python
 # ==========================
@@ -14,10 +10,6 @@ __pycache__/
 .venv/
 venv/
 env/
-<<<<<<< HEAD
-=======
-.venv312/
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 # ==========================
 # Environment variables
@@ -66,19 +58,8 @@ build/
 dist/
 *.egg-info/
 
-<<<<<<< HEAD
 # Local ESP32 credentials
 /arduino/sketch_nov19a/scanner_config.local.h
 
 .venv312/
 .cursor/rules/
-=======
-# ==========================
-# Frontend dependencies and generated files
-# ==========================
-node_modules/
-*.tsbuildinfo
-
-# Local ESP32 credentials
-/arduino/sketch_nov19a/scanner_config.local.h
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

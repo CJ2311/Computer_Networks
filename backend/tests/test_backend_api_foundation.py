@@ -104,12 +104,8 @@ def test_all_business_routes_have_auth_dependency():
     def guarded(dependant):
         return dependant.call is get_current_user or any(guarded(child) for child in dependant.dependencies)
     for route in app.routes:
-<<<<<<< HEAD
         # Public by design: liveness, readiness (used by ESP32 before it authenticates) and the static dashboard redirect.
         if hasattr(route,"dependant") and route.path not in {"/","/health","/health/ready","/dashboard"}:
-=======
-        if hasattr(route,"dependant") and route.path not in {"/","/health"}:
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
             assert guarded(route.dependant),route.path
     schema=app.openapi()
     assert "/assets/lookup" in schema["paths"]

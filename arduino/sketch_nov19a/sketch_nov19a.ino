@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /*
  * IoT Laboratory Inventory - ESP32 + RC522 NFC scanner
  *
@@ -19,8 +18,6 @@
  * after a reboot. The backend also reports its high-water mark on each
  * heartbeat and the device only ever moves its counter forward to match it.
  */
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 #include <SPI.h>
 #include <MFRC522.h>
 #include <Wire.h>
@@ -41,14 +38,9 @@
 #error "Copy scanner_config.example.h to scanner_config.local.h and configure privately."
 #endif
 
-<<<<<<< HEAD
 // RC522 wiring (confirmed): SDA/SS=5, SCK=18, MOSI=23, MISO=19, RST=0
 #define SS_PIN 5
 #define RST_PIN 0
-=======
-#define SS_PIN 5
-#define RST_PIN 4
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 #define SCK_PIN 18
 #define MISO_PIN 19
 #define MOSI_PIN 23
@@ -60,7 +52,6 @@
 #define OLED_RESET -1
 #define OLED_ADDRESS 0x3C
 
-<<<<<<< HEAD
 static const uint32_t SCAN_COOLDOWN = 2000;      // same tag ignored locally for 2 s
 static const uint32_t WIFI_CONNECT_MS = 15000;
 static const uint32_t WIFI_RECONNECT_MS = 10000;
@@ -71,20 +62,11 @@ static const uint32_t RECHECK_MIN_MS = 5000;     // first retry after a failure
 static const uint32_t RECHECK_MAX_MS = 30000;    // back-off ceiling (no flooding)
 static const uint32_t AUTH_RETRY_MS = 60000;     // retry after the backend rejects our credential
 static const uint32_t MAX_PENDING_MS = 90000;    // give up on an unconfirmed scan after this
-=======
-static const uint32_t SCAN_COOLDOWN = 2000;
-static const uint32_t WIFI_CONNECT_MS = 15000;
-static const uint32_t WIFI_RECONNECT_MS = 10000;
-static const uint32_t HTTP_CONNECT_MS = 3000;
-static const uint32_t HTTP_READ_MS = 4000;
-static const uint32_t MAX_PENDING_MS = 90000;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 static const uint32_t MAX_RETRY_MS = 60000;
 static const unsigned MAX_ATTEMPTS = 3;
 static const uint64_t MAX_SEQUENCE = 0x7fffffffffffffffULL;
 static const size_t RESPONSE_LIMIT = 1024;
 
-<<<<<<< HEAD
 // Forward declaration: Arduino IDE inserts function prototypes near the top of
 // the sketch, before the class definition further down.
 class BoundedResponse;
@@ -101,26 +83,12 @@ bool oledReady = false, operational = false, wifiConnecting = false;
 bool previouslyConnected = false, wifiAttempted = false;
 uint32_t wifiStarted = 0, wifiLastAttempt = 0, lastScanTime = 0, readyAt = 0;
 uint32_t nextBackendCheck = 0, recheckDelay = RECHECK_MIN_MS;
-=======
-MFRC522 rfid(SS_PIN, RST_PIN);
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-Preferences sequenceStore;
-bool oledReady = false, operational = false, wifiConnecting = false;
-bool previouslyConnected = false, wifiAttempted = false;
-uint32_t wifiStarted = 0, wifiLastAttempt = 0, lastScanTime = 0, readyAt = 0;
-uint32_t serverNotBefore = 0;
-bool serverPaused = false;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 String lastUID;
 uint64_t highWater = 0;
 
 struct PendingScan {
   bool active = false;
-<<<<<<< HEAD
   String id, uid, body;
-=======
-  String id, session, uid, body;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
   uint64_t sequence = 0;
   unsigned attempts = 0;
   uint32_t created = 0, nextAttempt = 0;
@@ -151,7 +119,6 @@ void errorSignal() {
   digitalWrite(RED_LED, HIGH); beep(400); delay(200); digitalWrite(RED_LED, LOW);
 }
 
-<<<<<<< HEAD
 // ---------------------------------------------------------------- scanning gate
 // Every transition is printed once, so the serial monitor shows a clear story
 // without being flooded.
@@ -185,8 +152,6 @@ void authenticationFailed() {
 }
 
 // ------------------------------------------------------------- configuration
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 bool validUuid(const char *s) {
   if (strlen(s) != 36) return false;
   for (unsigned i = 0; i < 36; ++i) {
@@ -209,12 +174,7 @@ bool validSecret(const char *s) {
 bool validConfiguration() {
   if (!ALLOW_TRUSTED_LAN_HTTP || !WIFI_SSID[0] || !WIFI_PASSWORD[0] ||
       strstr(WIFI_SSID, "REPLACE_") || strstr(WIFI_PASSWORD, "REPLACE_") ||
-<<<<<<< HEAD
       !validUuid(SCANNER_UUID) || !validSecret(SCANNER_DEVICE_SECRET)) return false;
-=======
-      !validUuid(SCANNER_UUID) || !validUuid(CAPTURE_SESSION_UUID) ||
-      !validSecret(SCANNER_DEVICE_SECRET)) return false;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
   String url(FASTAPI_BASE_URL);
   if (!url.startsWith("http://")) return false;
   String authority = url.substring(7);
@@ -245,19 +205,15 @@ String newScanUuid() {
            bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]);
   return String(out);
 }
-<<<<<<< HEAD
 
 // ----------------------------------------------------------- sequence numbers
 // Sequences belong to one scanner identity. When the device is re-provisioned
 // with a NEW scanner UUID, the counter for that new identity starts at 0 (the
 // server tracks every scanner separately, so this cannot reuse a number).
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 bool openSequenceStore() {
   if (!sequenceStore.begin("equip-scan", false)) return false;
   bool hasId = sequenceStore.isKey("scanner"), hasSequence = sequenceStore.isKey("sequence");
   if (hasId != hasSequence) return false;
-<<<<<<< HEAD
   if (!hasId || sequenceStore.getString("scanner", "") != String(SCANNER_UUID)) {
     if (hasId) showMessage("New scanner identity", "Sequence restarted");
     if (sequenceStore.putULong64("sequence", 0) != sizeof(uint64_t) ||
@@ -272,21 +228,10 @@ bool persistHighWater(uint64_t value) {
   highWater = value;
   return true;
 }
-=======
-  if (!hasId) {
-    if (sequenceStore.putString("scanner", SCANNER_UUID) == 0 ||
-        sequenceStore.putULong64("sequence", 0) != sizeof(uint64_t)) return false;
-  }
-  if (sequenceStore.getString("scanner", "") != String(SCANNER_UUID)) return false;
-  highWater = sequenceStore.getULong64("sequence", UINT64_MAX);
-  return highWater <= MAX_SEQUENCE;
-}
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 bool reserveSequence(uint64_t &reserved) {
   if (highWater >= MAX_SEQUENCE) return false;
   uint64_t next = highWater + 1;
   // Persist BEFORE network I/O. Failures burn numbers; never clear or decrement.
-<<<<<<< HEAD
   if (!persistHighWater(next)) return false;
   reserved = next; return true;
 }
@@ -299,13 +244,6 @@ bool syncHighWater(uint64_t serverValue) {
 }
 
 // ------------------------------------------------------------------ HTTP
-=======
-  if (sequenceStore.putULong64("sequence", next) != sizeof(uint64_t) ||
-      sequenceStore.getULong64("sequence", UINT64_MAX) != next) return false;
-  highWater = next; reserved = next; return true;
-}
-
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 class BoundedResponse : public Stream {
  public:
   char data[RESPONSE_LIMIT + 1] = {};
@@ -322,7 +260,6 @@ class BoundedResponse : public Stream {
   int peek() override { return -1; }
   void flush() override {}
 };
-<<<<<<< HEAD
 
 // One bounded request with timeouts and no redirects. Returns the HTTP status
 // (negative for connection errors). The body is read only for small responses.
@@ -396,8 +333,6 @@ void checkBackend() {
 }
 
 // ------------------------------------------------------------ scan submission
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 void finishFailure(const char *message, const char *detail = "Scan not confirmed") {
   pending = PendingScan();
   showMessage(message, detail); errorSignal(); readyAt = millis() + 2000;
@@ -416,35 +351,19 @@ bool retryDelay(const String &header, uint32_t &wait) {
   if (seconds * 1000 > wait) wait = seconds * 1000;
   return true;
 }
-<<<<<<< HEAD
 // Keep the frozen request and retry it (same scan ID and sequence) once the
 // backend is verified again. The server answers a retry idempotently.
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 void transientFailure(const String &retryAfter) {
   uint32_t wait = 1000UL << (pending.attempts ? pending.attempts - 1 : 0);
   uint32_t age = millis() - pending.created;
   if (!retryDelay(retryAfter, wait)) {
-<<<<<<< HEAD
     finishFailure("Server Backoff", "Outcome uncertain"); return;
-=======
-    // Do not immediately accept new cards and evade an unsupported Retry-After.
-    operational = false;
-    finishFailure("Server Backoff", "Operator required"); return;
-  }
-  if (retryAfter.length()) {
-    serverNotBefore = millis() + wait; serverPaused = true;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
   }
   if (pending.attempts >= MAX_ATTEMPTS ||
       age >= MAX_PENDING_MS || wait >= MAX_PENDING_MS - age) {
     finishFailure("Network Error", "Outcome uncertain"); return;
   }
   pending.nextAttempt = millis() + wait;
-<<<<<<< HEAD
-=======
-  showMessage(retryAfter.length() ? "Server Backoff" : "Network Error", "Retry scheduled"); errorSignal();
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 }
 bool acceptedReceipt(const char *body, bool &duplicate) {
   JsonDocument receipt;
@@ -459,7 +378,6 @@ bool acceptedReceipt(const char *body, bool &duplicate) {
 void submitPending() {
   ++pending.attempts;
   showMessage("Sending Scan");
-<<<<<<< HEAD
   String retryAfter;
   BoundedResponse response;
   int status = backendRequest("POST", "/device-scans", pending.body, true, response, retryAfter);
@@ -495,64 +413,12 @@ void submitPending() {
     nextBackendCheck = millis();
   } else if (status == 409) {
     finishFailure("Tag conflict", "Check NFC assets");
-=======
-  WiFiClient client;
-  HTTPClient http;
-  http.setConnectTimeout(HTTP_CONNECT_MS); http.setTimeout(HTTP_READ_MS);
-  http.setFollowRedirects(HTTPC_DISABLE_FOLLOW_REDIRECTS);
-  http.useHTTP10(true);
-  if (!http.begin(client, String(FASTAPI_BASE_URL) + "/device-scans")) {
-    http.end(); transientFailure(""); return;
-  }
-  const char *headers[] = {"Retry-After"};
-  http.collectHeaders(headers, 1);
-  http.addHeader("Content-Type", "application/json");
-  http.addHeader("Authorization", String("Scanner ") + SCANNER_UUID + "." + SCANNER_DEVICE_SECRET);
-  int status = http.POST(pending.body);
-  String retryAfter = http.header("Retry-After");
-  if (status == 200) {
-    BoundedResponse response;
-    bool duplicate = false;
-    bool valid = http.getSize() <= static_cast<int>(RESPONSE_LIMIT);
-    if (valid) valid = http.writeToStream(&response) >= 0 && !response.overflow;
-    valid = valid && acceptedReceipt(response.data, duplicate);
-    http.end();
-    if (!valid) { transientFailure(retryAfter); return; }
-    pending = PendingScan();
-    showMessage("Scan Accepted", duplicate ? "Already received" : "Equipment staged");
-    successSignal(); readyAt = millis() + 2000; return;
-  }
-  bool expiredSession = false;
-  if (status == 409) {
-    BoundedResponse response;
-    JsonDocument error;
-    if (http.getSize() <= static_cast<int>(RESPONSE_LIMIT) &&
-        http.writeToStream(&response) >= 0 && !response.overflow &&
-        !deserializeJson(error, response.data)) {
-      const char *detail = error["detail"] | "";
-      expiredSession = strcmp(detail, "Scanner has no active capture session") == 0;
-    }
-  }
-  // Never print arbitrary response bodies, URLs, headers or library diagnostics.
-  http.end();
-  if (status < 0 || status == 408 || status == 429 || (status >= 500 && status <= 599)) {
-    if (status == 429 && !retryAfter.length()) retryAfter = "60";
-    transientFailure(retryAfter);
-  } else if (status == 401 || status == 403) {
-    operational = false; finishFailure("Scanner Denied", "Check provisioning");
-  } else if (status == 404) {
-    finishFailure("Unknown Equipment");
-  } else if (status == 409) {
-    // This status also covers sequence conflicts and UID cooldown, not just expiry.
-    finishFailure(expiredSession ? "Session Expired" : "Session / Conflict", "Check session/seq");
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
   } else if (status == 413 || status == 422 || status == 400) {
     finishFailure("Invalid Scan", "Check configuration");
   } else {
     finishFailure("Scan Rejected", "Check API setup");
   }
 }
-<<<<<<< HEAD
 
 // ------------------------------------------------------------------- Wi-Fi
 void maintainWifi() {
@@ -596,31 +462,6 @@ void maintainWifi() {
   }
 }
 
-=======
-void maintainWifi() {
-  uint32_t now = millis();
-  if (WiFi.status() == WL_CONNECTED) {
-    wifiConnecting = false;
-    if (!previouslyConnected) {
-      showMessage("Wi-Fi Connected", pending.active ? "Retry pending" : "Ready to Scan");
-      previouslyConnected = true;
-    }
-    return;
-  }
-  if (previouslyConnected) {
-    previouslyConnected = false; showMessage("Wi-Fi disconnected", "Reconnecting");
-  }
-  if (wifiConnecting && now - wifiStarted >= WIFI_CONNECT_MS) {
-    WiFi.disconnect(false, false); wifiConnecting = false;
-    showMessage("Network Error", "Wi-Fi unavailable");
-  }
-  if (!wifiConnecting && (!wifiAttempted || now - wifiLastAttempt >= WIFI_RECONNECT_MS)) {
-    wifiAttempted = true; wifiConnecting = true; wifiStarted = wifiLastAttempt = now;
-    showMessage("Connecting Wi-Fi");
-    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  }
-}
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 String getUID() {
   String uid;
   for (byte i = 0; i < rfid.uid.size; ++i) {
@@ -629,10 +470,7 @@ String getUID() {
   }
   uid.toUpperCase(); return uid;
 }
-<<<<<<< HEAD
 
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 void setup() {
   Serial.begin(115200);
   pinMode(GREEN_LED, OUTPUT); pinMode(RED_LED, OUTPUT); pinMode(BUZZER, OUTPUT);
@@ -654,21 +492,15 @@ void setup() {
     showMessage("Sequence Error", "Operator required"); errorSignal(); return;
   }
   WiFi.persistent(false); WiFi.mode(WIFI_STA); WiFi.setAutoReconnect(false);
-<<<<<<< HEAD
   operational = true;
   showMessage("Scanning disabled", "Waiting for backend");
   maintainWifi();
 }
 
-=======
-  operational = true; maintainWifi();
-}
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 void loop() {
   if (!operational) { delay(20); return; }
   maintainWifi();
   uint32_t now = millis();
-<<<<<<< HEAD
   bool wifiUp = WiFi.status() == WL_CONNECTED;
 
   // Periodic backend verification (heartbeat when ready, back-off when not).
@@ -681,24 +513,13 @@ void loop() {
     if (now - pending.created >= MAX_PENDING_MS) {
       finishFailure("Network Error", "Outcome uncertain");
     } else if (scanningEnabled && wifiUp && due(now, pending.nextAttempt)) {
-=======
-  if (serverPaused && due(now, serverNotBefore)) serverPaused = false;
-  if (pending.active) {
-    if (now - pending.created >= MAX_PENDING_MS) {
-      finishFailure("Network Error", "Outcome uncertain");
-    } else if (!serverPaused && WiFi.status() == WL_CONNECTED && due(now, pending.nextAttempt)) {
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       submitPending();
     }
     delay(10); return;  // one event at a time; no unbounded offline queue
   }
-<<<<<<< HEAD
 
   // The scanning gate: no backend verification, no card reads.
   if (!scanningEnabled || !wifiUp || (readyAt && !due(now, readyAt))) {
-=======
-  if (serverPaused || WiFi.status() != WL_CONNECTED || (readyAt && !due(now, readyAt))) {
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     delay(10); return;
   }
   if (readyAt) { readyAt = 0; showMessage("Ready to Scan"); }
@@ -715,7 +536,6 @@ void loop() {
   if (uid == lastUID && now - lastScanTime < SCAN_COOLDOWN) return;
   lastUID = uid; lastScanTime = now;
   if (!reserveSequence(pending.sequence)) {
-<<<<<<< HEAD
     operational = false; disableScanning("Sequence error");
     finishFailure("Sequence Error", "Operator required"); return;
   }
@@ -723,15 +543,6 @@ void loop() {
   pending.uid = uid; pending.attempts = 0;
   JsonDocument request;
   request["scan_id"] = pending.id;
-=======
-    operational = false; finishFailure("Sequence Error", "Operator required"); return;
-  }
-  pending.id = newScanUuid();
-  pending.session = String(CAPTURE_SESSION_UUID); pending.session.toLowerCase();
-  pending.uid = uid; pending.attempts = 0;
-  JsonDocument request;
-  request["scan_id"] = pending.id; request["capture_session_id"] = pending.session;
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
   request["sequence"] = pending.sequence; request["uid"] = pending.uid;
   serializeJson(request, pending.body);
   pending.created = pending.nextAttempt = millis(); pending.active = true;

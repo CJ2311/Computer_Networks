@@ -25,11 +25,7 @@ __all__ = [
 
 from .operations import ExternalIdentity, EquipmentLoanPolicy, LoanDestination, QuantityLoan, StockLedger, OverdueReminder
 from .missing_equipment import MissingEquipmentIncident, MissingEquipmentEvent
-<<<<<<< HEAD
 from .scanners import EquipmentScanner, ScannerScanLog
-=======
-from .scanners import EquipmentScanner, ScannerScanEvent
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 from .student_nfc import StudentNFCCard
 
 __all__ += [
@@ -42,10 +38,6 @@ __all__ += [
     "MissingEquipmentIncident",
     "MissingEquipmentEvent",
     "EquipmentScanner",
-<<<<<<< HEAD
     "ScannerScanLog",
-=======
-    "ScannerScanEvent",
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "StudentNFCCard",
 ]

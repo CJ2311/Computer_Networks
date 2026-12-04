@@ -121,13 +121,9 @@ def test_default_deployment_verifier_binds_new_body_and_rejects_stale_routine():
 
 def test_forward_revision_extends_merge_without_changing_demo_target():
     graph = ScriptDirectory.from_config(Config("alembic_nfc_application.ini"))
-<<<<<<< HEAD
     assert graph.get_current_head() == application_safety.HEAD
     assert timing.revision in application_safety.PREVIOUS_REVISIONS
     assert timing.revision in {r.revision for r in graph.iterate_revisions(application_safety.HEAD, "base")}
-=======
-    assert graph.get_current_head() == timing.revision == application_safety.HEAD
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     assert timing.down_revision == "a9c2e4f610bd"
     assert timing.down_revision in application_safety.PREVIOUS_REVISIONS
     assert baseline.HEAD == "d6f2b8a931c0"

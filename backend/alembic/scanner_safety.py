@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 """Verify private scanner tables and the exact executable scanner routines (a1f3c5e7b902)."""
 from importlib import import_module
 
@@ -15,23 +14,6 @@ def verify_scanner_staging(c, schema):
     inspector = inspect(c)
     schema_name = c.scalar(text("SELECT current_schema()"))
     for model in (EquipmentScanner, ScannerScanLog):
-=======
-"""Verify private scanner tables and exact executable staging routines."""
-from importlib import import_module
-
-from sqlalchemy import CheckConstraint, inspect, text
-
-from backend.app.models.scanners import EquipmentScanner, ScannerScanEvent
-
-TABLES = {"equipment_scanners", "scanner_scan_events"}
-
-
-def verify_scanner_staging(c, schema):
-    migration = import_module("backend.alembic.application_versions.c3a7e9b120df_scanner_ingestion")
-    inspector = inspect(c)
-    schema_name = c.scalar(text("SELECT current_schema()"))
-    for model in (EquipmentScanner, ScannerScanEvent):
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         table = model.__table__
         qualified = f"{schema}.{table.name}"
         unsafe = c.scalar(text("""SELECT NOT EXISTS(SELECT 1 FROM pg_class cl
@@ -52,14 +34,11 @@ def verify_scanner_staging(c, schema):
             if (item["nullable"] != expected.nullable or str(item["type"].compile(dialect=c.dialect)).upper()
                     != str(expected.type.compile(dialect=c.dialect)).upper()):
                 raise RuntimeError("Altered scanner column type or nullability")
-<<<<<<< HEAD
             if isinstance(expected.server_default, Identity):
                 # The scan log id must stay GENERATED ALWAYS AS IDENTITY.
                 if item.get("default") is not None or not (item.get("identity") or {}).get("always"):
                     raise RuntimeError("Altered scanner column default")
                 continue
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
             default = str(expected.server_default.arg) if expected.server_default is not None else None
             if item.get("default") != default:
                 raise RuntimeError("Altered scanner column default")
@@ -83,17 +62,10 @@ def verify_scanner_staging(c, schema):
         ):
             raise RuntimeError("Altered scanner foreign keys")
     unsafe = c.scalar(text("""SELECT NOT EXISTS(SELECT 1 FROM pg_index i JOIN pg_class cl ON cl.oid=i.indexrelid
-<<<<<<< HEAD
         WHERE i.indrelid=CAST(:events AS regclass) AND cl.relname='ix_scan_log_received'
         AND i.indisvalid AND i.indisready AND NOT i.indisunique AND i.indpred IS NULL AND i.indexprs IS NULL
         AND i.indnkeyatts=1 AND i.indnatts=1
         AND i.indkey::text=(SELECT attnum::text FROM pg_attribute WHERE attrelid=i.indrelid AND attname='received_at'))
-=======
-        WHERE i.indrelid=CAST(:events AS regclass) AND cl.relname='ix_scanner_events_expiry'
-        AND i.indisvalid AND i.indisready AND NOT i.indisunique AND i.indpred IS NULL AND i.indexprs IS NULL
-        AND i.indnkeyatts=1 AND i.indnatts=1
-        AND i.indkey::text=(SELECT attnum::text FROM pg_attribute WHERE attrelid=i.indrelid AND attname='expires_at'))
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         OR NOT has_column_privilege(:owner,:assets,'id','SELECT')
         OR NOT has_column_privilege(:owner,:assets,'nfc_tag_id','SELECT')
         OR has_any_column_privilege(:owner,:assets,'INSERT,UPDATE,REFERENCES')
@@ -101,15 +73,9 @@ def verify_scanner_staging(c, schema):
         OR NOT EXISTS(SELECT 1 FROM pg_roles r WHERE rolname=:owner AND NOT
             (rolcanlogin OR rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
             AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=r.oid OR roleid=r.oid))"""),
-<<<<<<< HEAD
         {"events": f"{schema}.scanner_scan_log", "assets": f"{schema}.equipment_assets", "owner": migration.OWNER})
     if unsafe is not False:
         raise RuntimeError("Unsafe scanner source privileges or scan log index")
-=======
-        {"events": f"{schema}.scanner_scan_events", "assets": f"{schema}.equipment_assets", "owner": migration.OWNER})
-    if unsafe is not False:
-        raise RuntimeError("Unsafe scanner source privileges or expiry index")
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     for name, body in migration.routine_bodies(schema).items():
         names = [part.split()[0] for part in migration.ARGUMENTS[name].split(",")]
         unsafe = c.scalar(text("""SELECT NOT EXISTS(SELECT 1 FROM pg_proc p WHERE oid=to_regprocedure(:name)
@@ -126,8 +92,4 @@ def verify_scanner_staging(c, schema):
             {"name": f"{schema}.{name}{migration.SIGNATURES[name]}", "owner": migration.OWNER,
              "body": body, "arguments": names, "argument_count": len(names)})
         if unsafe is not False:
-<<<<<<< HEAD
             raise RuntimeError("Missing or altered scanner routine")
-=======
-            raise RuntimeError("Missing or altered scanner staging routine")
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

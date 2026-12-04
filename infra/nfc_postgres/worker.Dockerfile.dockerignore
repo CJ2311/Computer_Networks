@@ -16,10 +16,6 @@
 !alembic_nfc_demo.ini
 !scripts/
 !scripts/deploy_nfc_demo.py
-<<<<<<< HEAD
-=======
-!scripts/provision_equipment_scanner.py
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 !infra/
 !infra/nfc_postgres/
 !infra/nfc_postgres/*.py
@@ -36,10 +32,7 @@
 !backend/alembic/application_safety.py
 !backend/alembic/borrower_safety.py
 !backend/alembic/scanner_safety.py
-<<<<<<< HEAD
 !backend/alembic/scanner_safety_legacy.py
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 !backend/alembic/student_nfc_safety.py
 !alembic_nfc_application.ini
 **/__pycache__/

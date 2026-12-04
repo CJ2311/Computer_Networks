@@ -206,17 +206,13 @@ def test_demo_uses_existing_single_revision_history():
     student = "e4b7c9d210af"
     merge = "a9c2e4f610bd"
     timing = "f6c1a8d420be"
-<<<<<<< HEAD
     duration = "d7e2f9a410bc"     # 8-hour capture sessions (superseded)
     persistent = "a1f3c5e7b902"   # persistent scanner authentication
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
     # The demo catalog includes the additive student revision. Its deployment
     # target remains an explicit baseline revision, not the catalog's head.
     assert demo.get_heads() == [student]
     assert [r.revision for r in demo.walk_revisions()] == [student] + baseline
-<<<<<<< HEAD
     assert ordinary.get_heads() == [persistent]
     assert ordinary.get_bases() == demo.get_bases() == [baseline[-1]]
     revisions = list(ordinary.walk_revisions())
@@ -227,28 +223,13 @@ def test_demo_uses_existing_single_revision_history():
     # internal ordering and every parent edge, without inventing an order
     # between the student branch and the application branch.
     assert [r for r in identifiers if r != student] == [persistent, duration, timing, merge] + application + baseline
-=======
-    assert ordinary.get_heads() == [timing]
-    assert ordinary.get_bases() == demo.get_bases() == [baseline[-1]]
-    revisions = list(ordinary.walk_revisions())
-    identifiers = [r.revision for r in revisions]
-    assert len(identifiers) == len(set(identifiers)) == 15
-    assert set(identifiers) == {timing, merge, student, *application, *baseline}
-    # Independent branches can be interleaved by Alembic. Require their exact
-    # internal ordering and every parent edge, without inventing an order
-    # between the student branch and the application branch.
-    assert [r for r in identifiers if r != student] == [timing, merge] + application + baseline
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     parents = dict(zip(baseline, baseline[1:] + [None]))
     parents.update(zip(application, application[1:] + [baseline[0]]))
     parents[student] = baseline[0]
     parents[merge] = (application[0], student)
     parents[timing] = merge
-<<<<<<< HEAD
     parents[duration] = timing
     parents[persistent] = duration
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     assert {r.revision: r.down_revision for r in revisions} == parents
     assert identifiers.index(merge) < identifiers.index(student) < identifiers.index(baseline[0])
     for revision in [student] + baseline:

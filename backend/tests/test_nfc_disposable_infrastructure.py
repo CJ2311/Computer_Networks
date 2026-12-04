@@ -95,11 +95,7 @@ def test_images_and_build_context_are_explicit():
     "backend/alembic/borrower_safety.py",
     "backend/alembic/scanner_safety.py",
     "backend/alembic/student_nfc_safety.py",
-<<<<<<< HEAD
     "backend/alembic/scanner_safety_legacy.py",
-=======
-    "scripts/provision_equipment_scanner.py",
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 ])
 def test_worker_required_modules_are_copied_and_included_in_build_context(module):
     # Read manifests only: never import integration tests, build an image or run

@@ -1,25 +1,15 @@
 from datetime import datetime
-<<<<<<< HEAD
 from typing import Literal
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-<<<<<<< HEAD
 # ---------------------------------------------------------------- device API
 class ScanSubmit(BaseModel):
     """Body sent by the ESP32. No capture session: the device credential is enough."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     scan_id: UUID
-=======
-class ScanSubmit(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
-    scan_id: UUID
-    capture_session_id: UUID
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     sequence: int = Field(strict=True, ge=1, le=2**63 - 1)
     uid: str = Field(pattern=r"^(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{14}|[0-9A-Fa-f]{20})$", max_length=20)
 
@@ -29,24 +19,13 @@ class ScanSubmit(BaseModel):
         return value.upper()
 
 
-<<<<<<< HEAD
 class ScanReceipt(BaseModel):
-=======
-class ScanQuery(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    after_sequence: int = Field(default=0, strict=True, ge=0, le=2**63 - 1)
-    limit: int = Field(default=25, strict=True, ge=1, le=50)
-
-
-class ScanEvent(BaseModel):
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     model_config = ConfigDict(extra="forbid")
     scan_id: UUID
     sequence: int
     uid: str
     asset_id: UUID
     received_at: datetime
-<<<<<<< HEAD
     duplicate: bool
 
 
@@ -139,18 +118,3 @@ class ScanLogPage(BaseModel):
     items: list[ScanLogItem]
     has_more: bool
     limit: int
-=======
-    expires_at: datetime
-
-
-class ScanReceipt(ScanEvent):
-    duplicate: bool
-
-
-class ScanPage(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    items: list[ScanEvent]
-    after_sequence: int
-    limit: int
-    has_more: bool
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

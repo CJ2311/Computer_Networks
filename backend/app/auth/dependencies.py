@@ -100,10 +100,7 @@ def get_current_user(
     allowed_test_users = {
     "DEV-FACULTY",
     "DEV-ASSISTANT",
-<<<<<<< HEAD
     "20181605",
-=======
->>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 }
 
     if x_dev_user not in allowed_test_users:
