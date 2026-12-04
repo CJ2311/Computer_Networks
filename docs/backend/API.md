@@ -123,6 +123,7 @@ registration is not an idempotent operation. Audit scan keys retain their existi
 | GET | `/assets/{id}/missing-incidents`, `/assets/{id}/missing-incidents/{incident_id}/events` | Staff; immutable incident history |
 | GET | `/reports/inventory/overview`, `/reports/inventory/categories` | Staff; aggregate inventory and category summaries |
 | GET | `/reports/inventory/stock`, `/reports/inventory/missing`, `/reports/inventory/maintenance` | Staff; filtered operational pages, default limit 25, maximum 100 |
+<<<<<<< HEAD
 | GET | `/health/ready` | Public readiness: API + database + scanner service (503 otherwise) |
 | POST | `/device-heartbeat` | Scanner credential; verifies credential, returns `last_sequence`; no body |
 | POST | `/device-scans` | Scanner credential; `{"scan_id","sequence","uid"}`; equipment resolution only |
@@ -133,6 +134,10 @@ registration is not an idempotent operation. Audit scan keys retain their existi
 | GET | `/scans` | Staff; persistent scan log, newest first; `scanner_id`, `after`, `before`, `limit` (≤100) |
 | GET | `/students` | Staff; `search` by name/registration number, or `id` (repeatable) name lookup |
 | GET | `/staff` | Staff; active faculty/lab assistants (maintenance assignment) |
+=======
+| POST | `/device-scans` | Scanner credential; equipment resolution only |
+| POST | `/scan-sessions/{session_id}/events` | Staff session owner plus capture secret; bounded event page |
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 | POST | `/student-nfc/registrations` | Staff; prepare/retry student card association, 200 |
 | GET | `/student-nfc/registrations/{registration_id}` | Staff; status without payload |
 | POST | `/student-nfc/cards/lookup` | Staff; ACTIVE association only |
@@ -140,7 +145,11 @@ registration is not an idempotent operation. Audit scan keys retain their existi
 
 See [student NFC](STUDENT_NFC.md) and [scanner provisioning](SCANNER_PROVISIONING.md)
 for exact headers, JSON, expiry, sequence and replay rules. Scanner ingestion returns
+<<<<<<< HEAD
 `scan_id`, `sequence`, normalized `uid`, resolved `asset_id`, `received_at`
+=======
+`scan_id`, `sequence`, normalized `uid`, resolved `asset_id`, `received_at`, `expires_at`
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 and `duplicate`. Polling returns `items`, `after_sequence`, `limit`, `has_more`;
 each item omits `duplicate`. Events expire after 120 seconds; poll limit is 1-50.
 
@@ -175,6 +184,10 @@ admission limits can yield 429; 503 means unavailable or potentially uncertain o
 Render generic server errors without exposing credentials, SQL or request bodies.
 Only retry writes with documented idempotency semantics and the original payload/key.
 
+<<<<<<< HEAD
 Current application schema head: `a1f3c5e7b902` (persistent scanner authentication; capture sessions removed). See
+=======
+Current application schema head: `f6c1a8d420be`. See
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 [handover](BACKEND_HANDOVER.md) for architecture, setup, verification and remaining
 frontend/hardware responsibilities.

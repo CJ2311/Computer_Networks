@@ -16,6 +16,10 @@ COPY backend/alembic_nfc_demo/env.py backend/alembic_nfc_demo/env.py
 COPY alembic_nfc_demo.ini alembic_nfc_demo.ini
 COPY alembic_nfc_application.ini alembic_nfc_application.ini
 COPY scripts/deploy_nfc_demo.py scripts/deploy_nfc_demo.py
+<<<<<<< HEAD
+=======
+COPY scripts/provision_equipment_scanner.py scripts/provision_equipment_scanner.py
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 COPY infra/nfc_postgres infra/nfc_postgres
 USER nfc-worker
 ENTRYPOINT ["python", "-B", "-m", "infra.nfc_postgres.worker"]

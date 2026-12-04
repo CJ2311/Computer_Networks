@@ -28,7 +28,11 @@ operator supplies all three settings through the application's protected environ
   approval, not automatic hardware discovery.
 
 No scanner is provisioned by this change. Existing equipment-scanner registration,
+<<<<<<< HEAD
 equipment scanner credentials and staff OAuth tokens do not grant
+=======
+equipment credentials, staff OAuth tokens and capture-session secrets do not grant
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 student-write authority. Operators must independently distribute dedicated keys
 to compatible authorized student-write hardware over a trusted channel. All workers
 must share the same server key/profile and device-digest allowlist; coordinate
@@ -151,7 +155,11 @@ deployment superuser, not the runtime role. The usual application deployment
 procedure supplies the prerequisite borrower creation routine and nullable student
 email policy. This feature's main migration alone does not provide those extensions.
 
+<<<<<<< HEAD
 Fresh and populated application upgrades through `f6c1a8d420be` (current head `a1f3c5e7b902`) passed the final isolated verification. No host migration was performed during handover. Rollback requires a separately reviewed forward migration; associations are not deleted by downgrade.
+=======
+Fresh and populated application upgrades through `f6c1a8d420be` passed the final isolated verification. No host migration was performed during handover. Rollback requires a separately reviewed forward migration; associations are not deleted by downgrade.
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 ## Verification status
 

@@ -1,17 +1,26 @@
+<<<<<<< HEAD
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+=======
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 from backend.app.secure_logging import SafeAccessLogMiddleware, install_secure_logging
 
 install_secure_logging()
 
+<<<<<<< HEAD
 from sqlalchemy import text
 
 from backend.app.cors import get_allowed_origins
 from backend.app.database import get_db
+=======
+from backend.app.cors import get_allowed_origins
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 from backend.app.request_limits import RequestSizeLimitMiddleware, get_max_request_body_bytes
 from backend.app.routers.equipment import router as equipment_router
 from backend.app.routers.asset import router as asset_router
@@ -37,10 +46,22 @@ app.add_middleware(
     allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH"],
+<<<<<<< HEAD
     allow_headers=["Authorization", "Content-Type", "X-Dev-User"],
 )
 app.add_middleware(RequestSizeLimitMiddleware, max_body_bytes=get_max_request_body_bytes(),
                    allowed_origins=allowed_origins, path_limits={"/device-scans": 2048, "/device-heartbeat": 256})
+=======
+    allow_headers=[
+    "Authorization",
+    "Content-Type",
+    "X-Scan-Session-Token",
+    "X-Dev-User",
+],
+)
+app.add_middleware(RequestSizeLimitMiddleware, max_body_bytes=get_max_request_body_bytes(),
+                   allowed_origins=allowed_origins, path_limits={"/device-scans": 2048})
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 app.add_middleware(SafeAccessLogMiddleware)
 
 @app.get("/")
@@ -54,6 +75,7 @@ def root():
 
 @app.get("/health")
 def health_check():
+<<<<<<< HEAD
     """Liveness only: the API process is running."""
     return {"status": "healthy"}
 
@@ -80,6 +102,11 @@ def readiness_check(db=Depends(get_db)):
     return {"status": "ready", "database": "ok", "scanner_service": "ok"}
 
 
+=======
+    return {"status": "healthy"}
+
+
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 # Register equipment endpoints
 app.include_router(equipment_router)
 app.include_router(asset_router)
@@ -91,6 +118,7 @@ app.include_router(operations_router)
 app.include_router(reports_router)
 app.include_router(scanners_router)
 app.include_router(student_nfc_router)
+<<<<<<< HEAD
 
 
 # The staff dashboard (plain HTML/CSS/JS) is served by the API itself:
@@ -103,3 +131,5 @@ if FRONTEND_DIR.is_dir():
         return RedirectResponse("/dashboard/")
 
     app.mount("/dashboard", StaticFiles(directory=FRONTEND_DIR, html=True), name="dashboard")
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

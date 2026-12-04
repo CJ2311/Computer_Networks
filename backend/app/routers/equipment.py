@@ -1,13 +1,21 @@
 from backend.app.schemas.equipment import EquipmentBulkCreate
 from backend.app.services.equipment import create_equipment_bulk
 from fastapi import APIRouter, Depends, HTTPException, Query
+<<<<<<< HEAD
 from sqlalchemy import func, or_, select
+=======
+from sqlalchemy import select
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 from sqlalchemy.orm import Session
 from uuid import UUID
 
 from backend.app.database import get_db, get_inventory_write_db
 from backend.app.models.equipment import Equipment
+<<<<<<< HEAD
 from backend.app.schemas.equipment import EquipmentResponse, TrackingType
+=======
+from backend.app.schemas.equipment import EquipmentResponse
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 from fastapi import status
 
@@ -30,6 +38,7 @@ def list_equipment(
     db: Session = Depends(get_db),
     limit: int = Query(default=100, ge=1, le=100),
     offset: int = Query(default=0, ge=0, lt=2**63),
+<<<<<<< HEAD
     search: str | None = Query(default=None, max_length=100, pattern=r"^[^\x00]*$"),
     category: str | None = Query(default=None, max_length=100, pattern=r"^[^\x00]*$"),
     tracking_type: TrackingType | None = Query(default=None),
@@ -50,6 +59,17 @@ def list_equipment(
     if tracking_type is not None:
         statement = statement.where(Equipment.tracking_type == tracking_type.value)
     statement = statement.order_by(Equipment.name, Equipment.id).limit(limit).offset(offset)
+=======
+    _authorized_user=Depends(require_roles(UserRole.FACULTY, UserRole.LAB_ASSISTANT)),
+):
+    """Retrieve registered equipment definitions."""
+
+    statement = (
+        select(Equipment)
+        .order_by(Equipment.name, Equipment.id)
+        .limit(limit).offset(offset)
+    )
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
     equipment = db.scalars(statement).all()
 

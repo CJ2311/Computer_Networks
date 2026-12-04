@@ -72,7 +72,11 @@ def check_connection(connection, settings, user):
                current_setting('transaction_isolation')
     """)).one()
     if (ipaddress.ip_address(row[0]) != ipaddress.ip_address(settings.server_address)
+<<<<<<< HEAD
             or row[1] != settings.port or not 180004 <= row[2] < 200000
+=======
+            or row[1] != settings.port or not 180004 <= row[2] < 190000
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
             or row[3] != (user == settings.administrator) or row[4] != "read committed"):
         raise DeploymentError("Server, version, isolation, or deployment role mismatch")
 

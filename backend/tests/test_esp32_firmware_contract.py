@@ -15,7 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SKETCH = ROOT / "arduino/sketch_nov19a/sketch_nov19a.ino"
 SOURCE = SKETCH.read_text(encoding="utf-8-sig")
 ID = "4b587bc0-978c-4c87-b9b2-d0ffda13e32d"
+<<<<<<< HEAD
 ASSET = "dc57d770-d39c-416a-a471-0c62b8958e44"
+=======
+SESSION = "dc57d770-d39c-416a-a471-0c62b8958e44"
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 
 def function(name, next_name):
@@ -23,8 +27,12 @@ def function(name, next_name):
 
 
 def test_hardware_pins_preserved():
+<<<<<<< HEAD
     # RST moved to GPIO 0 to match the confirmed RC522 wiring.
     expected = {"SS_PIN": 5, "RST_PIN": 0, "SCK_PIN": 18, "MISO_PIN": 19, "MOSI_PIN": 23,
+=======
+    expected = {"SS_PIN": 5, "RST_PIN": 4, "SCK_PIN": 18, "MISO_PIN": 19, "MOSI_PIN": 23,
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
                 "GREEN_LED": 25, "RED_LED": 26, "BUZZER": 27}
     actual = {name: int(value) for name, value in re.findall(r"#define (\w+) (\d+)", SOURCE)}
     assert expected.items() <= actual.items()
@@ -35,7 +43,11 @@ def test_hardware_pins_preserved():
 @pytest.mark.parametrize("sequence", [1, 2**53 + 1, 2**63 - 1])
 def test_firmware_json_fields_and_integer_range_match_backend(uid, sequence):
     fields = set(re.findall(r'request\["(\w+)"\] =', SOURCE))
+<<<<<<< HEAD
     payload = {"scan_id": ID, "sequence": sequence, "uid": uid}
+=======
+    payload = {"scan_id": ID, "capture_session_id": SESSION, "sequence": sequence, "uid": uid}
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     assert fields == set(payload) == set(ScanSubmit.model_fields)
     submitted = ScanSubmit.model_validate_json(json.dumps(payload))
     assert submitted.sequence == sequence and submitted.uid == uid
@@ -46,7 +58,11 @@ def test_firmware_json_fields_and_integer_range_match_backend(uid, sequence):
 @pytest.mark.parametrize("sequence", [0, 2**63, "1", 1.5])
 def test_backend_rejects_invalid_sequence_contract(sequence):
     with pytest.raises(ValidationError):
+<<<<<<< HEAD
         ScanSubmit(scan_id=ID, sequence=sequence, uid="04A1B2C3")
+=======
+        ScanSubmit(scan_id=ID, capture_session_id=SESSION, sequence=sequence, uid="04A1B2C3")
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 
 def test_canonical_device_secret_tail_matches_backend():
@@ -61,8 +77,13 @@ def test_canonical_device_secret_tail_matches_backend():
 
 @pytest.mark.parametrize("duplicate", [False, True])
 def test_backend_receipt_contract_supports_initial_and_idempotent_success(duplicate):
+<<<<<<< HEAD
     receipt = ScanReceipt(scan_id=UUID(ID), sequence=1, uid="04A1B2C3", asset_id=UUID(ASSET),
                           received_at="2026-11-20T12:00:00Z", duplicate=duplicate)
+=======
+    receipt = ScanReceipt(scan_id=UUID(ID), sequence=1, uid="04A1B2C3", asset_id=UUID(SESSION),
+                          received_at="2026-11-20T12:00:00Z", expires_at="2026-11-20T12:02:00Z", duplicate=duplicate)
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     validated_fields = set(re.findall(r'receipt\["(\w+)"\]', SOURCE))
     assert validated_fields <= set(ScanReceipt.model_fields)
     assert receipt.duplicate is duplicate
@@ -70,21 +91,30 @@ def test_backend_receipt_contract_supports_initial_and_idempotent_success(duplic
 
 
 def test_sequence_is_reserved_durably_before_pending_event_and_no_runtime_reset():
+<<<<<<< HEAD
     reserve = function("bool reserveSequence(", "bool syncHighWater(")
     assert reserve.index("persistHighWater(next)") < reserve.index("reserved = next")
     persist = function("bool persistHighWater(", "bool reserveSequence(")
     assert persist.index("putULong64") < persist.index("getULong64") < persist.index("highWater = value")
+=======
+    reserve = function("bool reserveSequence(", "class BoundedResponse")
+    assert reserve.index("putULong64") < reserve.index("reserved = next")
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     loop = SOURCE.split("void loop()", 1)[1]
     assert loop.index("reserveSequence(pending.sequence)") < loop.index("pending.active = true")
     assert "sequenceStore.clear(" not in SOURCE and "sequenceStore.remove(" not in SOURCE
     assert "highWater >= MAX_SEQUENCE" in reserve
+<<<<<<< HEAD
     # The server high-water mark may only move the counter forward.
     sync = function("bool syncHighWater(", "// ----")
     assert "if (serverValue <= highWater) return true;" in sync
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 
 def test_retry_sends_frozen_body_and_never_generates_new_event_identity():
     submit = function("void submitPending()", "void maintainWifi()")
+<<<<<<< HEAD
     assert 'backendRequest("POST", "/device-scans", pending.body, true' in submit
     assert "newScanUuid()" not in submit and "reserveSequence(" not in submit
     assert "MAX_ATTEMPTS = 3" in SOURCE and "MAX_PENDING_MS = 90000" in SOURCE
@@ -92,12 +122,24 @@ def test_retry_sends_frozen_body_and_never_generates_new_event_identity():
     assert 'http.collectHeaders(headers, 1)' in http and '"Retry-After"' in http
     assert "HTTPC_DISABLE_FOLLOW_REDIRECTS" in http
     assert "setConnectTimeout(HTTP_CONNECT_MS)" in http and "setTimeout(HTTP_READ_MS)" in http
+=======
+    assert "http.POST(pending.body)" in submit
+    assert "newScanUuid()" not in submit and "reserveSequence(" not in submit
+    assert "MAX_ATTEMPTS = 3" in SOURCE and "MAX_PENDING_MS = 90000" in SOURCE
+    assert 'http.collectHeaders(headers, 1)' in submit and '"Retry-After"' in submit
+    assert "HTTPC_DISABLE_FOLLOW_REDIRECTS" in submit
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 
 def test_only_validated_200_response_calls_success_signal():
     submit = function("void submitPending()", "void maintainWifi()")
+<<<<<<< HEAD
     success = submit.split("if (status == 200)", 1)[1].split("const char *detail", 1)[0]
     assert "acceptedReceipt(" in success and "transientFailure(retryAfter); return;" in success
+=======
+    success = submit.split("if (status == 200)", 1)[1].split("bool expiredSession", 1)[0]
+    assert "acceptedReceipt(" in success and "if (!valid)" in success
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     assert SOURCE.count("successSignal();") == 1
     assert "successSignal();" in success
 
@@ -106,8 +148,12 @@ def test_local_config_is_ignored_and_example_is_opt_in_only():
     ignore = (ROOT / ".gitignore").read_text()
     example = (SKETCH.parent / "scanner_config.example.h").read_text()
     assert "/arduino/sketch_nov19a/scanner_config.local.h" in ignore
+<<<<<<< HEAD
     assert "CAPTURE_SESSION_UUID" not in example and "CAPTURE_SESSION_UUID" not in SOURCE
     for name in ("WIFI_SSID", "WIFI_PASSWORD", "SCANNER_UUID", "SCANNER_DEVICE_SECRET"):
+=======
+    for name in ("WIFI_SSID", "WIFI_PASSWORD", "SCANNER_UUID", "SCANNER_DEVICE_SECRET", "CAPTURE_SESSION_UUID"):
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         assert re.search(rf'{name}\[\] = "REPLACE_[A-Z_]+"', example)
     assert "ALLOW_TRUSTED_LAN_HTTP = false" in example
     assert "https://" not in example
@@ -115,6 +161,7 @@ def test_local_config_is_ignored_and_example_is_opt_in_only():
 
 def test_serial_calls_do_not_emit_runtime_credentials_or_payloads():
     statements = re.findall(r"Serial\.(?:print|println)\((.*?)\);", SOURCE)
+<<<<<<< HEAD
     assert set(statements) == {"line1", '"RC522 version: 0x"', "version, HEX", '"Wi-Fi connected"',
                                '"ESP32 IP Address: "', "WiFi.localIP()"}
     assert not any(value in " ".join(statements) for value in ("SECRET", "PASSWORD", "pending", "response"))
@@ -155,3 +202,7 @@ def test_heartbeat_contract_matches_backend():
     from backend.app.schemas.scanners import HeartbeatResponse
     fields = set(re.findall(r'beatDoc\["(\w+)"\]', SOURCE))
     assert fields <= set(HeartbeatResponse.model_fields) and {"status", "scanner_id", "last_sequence"} <= fields
+=======
+    assert set(statements) == {"line1", '"RC522 version: 0x"', "version, HEX"}
+    assert not any(value in " ".join(statements) for value in ("SECRET", "PASSWORD", "pending", "response"))
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

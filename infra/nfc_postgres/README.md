@@ -136,7 +136,11 @@ An unavailable Docker engine fails closed before any database can start.
 The worker runs ONLY `infra/nfc_postgres/tests`, not the legacy backend integration
 fixtures that may target protected host databases. Its demo deployment stays pinned
 to `d6f2b8a931c0`; application fixtures separately apply the full merged chain through
+<<<<<<< HEAD
 `a9c2e4f610bd` to current head `a1f3c5e7b902`. Migrations run only in the disposable
+=======
+`a9c2e4f610bd` to current head `f6c1a8d420be`. Migrations run only in the disposable
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 cluster using its randomly generated controller credentials and instance checks.
 Successful sanitized JSON must have a zero exit code, positive passed count and
 zero failed/skipped counts. Never infer success from passed count alone.

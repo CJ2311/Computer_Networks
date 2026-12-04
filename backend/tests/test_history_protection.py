@@ -30,7 +30,13 @@ def test_revision_is_a_forward_extension_of_all_approved_heads():
     assert scripts.get_current_head() == application_safety.HEAD
     assert migration.revision in {item.revision for item in scripts.iterate_revisions(application_safety.HEAD, migration.down_revision)}
     assert migration.down_revision == "c7d3e91024ab"
+<<<<<<< HEAD
     assert {"e8a4c2d190ab", "c7d3e91024ab", "f1a6b8c920de", "b2d4e6f810ac", "c3a7e9b120df", "a9c2e4f610bd"} <= application_safety.PREVIOUS_REVISIONS
+=======
+    assert application_safety.PREVIOUS_REVISIONS == {
+        "e8a4c2d190ab", "c7d3e91024ab", "f1a6b8c920de", "b2d4e6f810ac", "c3a7e9b120df", "a9c2e4f610bd",
+    }
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     with pytest.raises(RuntimeError, match="forward migration"):
         migration.downgrade()
 

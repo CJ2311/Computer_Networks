@@ -6,7 +6,11 @@ before real deployment. Use the disposable harness to validate first; never run 
 
 ## Migration architecture
 
+<<<<<<< HEAD
 The current application head is **`a1f3c5e7b902`** (persistent scanner authentication). The earlier head was `f6c1a8d420be`. The final isolated verification
+=======
+The current application head is **`f6c1a8d420be`**. The final isolated verification
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 reported by the project owner passed **312 tests, 0 failed, 0 skipped, exit code 0**,
 including fresh migrations and populated upgrades. Disposable cleanup succeeded;
 protected host databases were untouched. No database commands were run for handover.
@@ -54,7 +58,11 @@ are applied explicitly; users remain SELECT-only. Unknown default ACLs make exte
    identities, ownership, ACLs, trigger predicates/properties/functions and revision before committing. Failures roll
    back the migration and marker together. Re-running at the exact extension revision verifies without replay.
 
+<<<<<<< HEAD
    The target is now `a1f3c5e7b902` (via `f6c1a8d420be` and `d7e2f9a410bc`), reached after operations, missing incidents,
+=======
+   The target is now `f6c1a8d420be`, reached after operations, missing incidents,
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
    borrower registration, scanner ingestion, history guards and NFC merge
    `a9c2e4f610bd`. The final forward-only revision updates the NFC routine to sample
    the database clock after row-lock waits, preventing expired challenge activation.

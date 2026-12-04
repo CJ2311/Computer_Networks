@@ -21,9 +21,16 @@ FILES += [
     "backend/app/services/borrowers.py",
     "backend/alembic/borrower_safety.py",
     "backend/alembic/scanner_safety.py",
+<<<<<<< HEAD
     "backend/alembic/scanner_safety_legacy.py",
     "backend/app/services/scanners.py",
     "infra/nfc_postgres/tests/test_scanner_ingestion.py",
+=======
+    "backend/app/services/scanners.py",
+    "infra/nfc_postgres/tests/test_scanner_ingestion.py",
+    "infra/nfc_postgres/tests/test_scanner_provisioning.py",
+    "scripts/provision_equipment_scanner.py",
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "infra/nfc_postgres/tests/test_student_nfc.py",
     "infra/nfc_postgres/tests/test_handover.py",
     "backend/app/services/student_nfc.py",

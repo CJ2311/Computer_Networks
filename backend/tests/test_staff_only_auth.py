@@ -75,7 +75,11 @@ def test_nonstaff_cannot_access_any_protected_endpoint(identity, mode, role):
     _, db, headers = identity(mode, role)
     checked = set()
     for template, operations in app.openapi()["paths"].items():
+<<<<<<< HEAD
         if template in {"/", "/health", "/health/ready"}:  # public liveness/readiness probes
+=======
+        if template in {"/", "/health"}:
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
             continue
         path = re.sub(r"\{[^}]+\}", str(uuid4()), template)
         for operation in operations:
@@ -86,7 +90,10 @@ def test_nonstaff_cannot_access_any_protected_endpoint(identity, mode, role):
                                     query=b"nfc_tag_id=TAG&college_id=BORROWER")
             scanner_only = template in {
                 "/device-scans",
+<<<<<<< HEAD
                 "/device-heartbeat",
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
                 "/student-nfc/registrations/{registration_id}/verify",
             }
             expected = 401 if mode == "development" or scanner_only else 403

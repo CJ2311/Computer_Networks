@@ -25,7 +25,10 @@
     "/health": {
       "get": {
         "summary": "Health Check",
+<<<<<<< HEAD
         "description": "Liveness only: the API process is running.",
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "operationId": "health_check_health_get",
         "responses": {
           "200": {
@@ -39,6 +42,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/health/ready": {
       "get": {
         "tags": [
@@ -59,12 +63,15 @@
         }
       }
     },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "/equipment": {
       "get": {
         "tags": [
           "Equipment"
         ],
         "summary": "List Equipment",
+<<<<<<< HEAD
         "description": "Retrieve registered equipment definitions (optionally filtered).",
         "operationId": "list_equipment_equipment_get",
         "parameters": [
@@ -177,6 +184,10 @@
             }
           }
         ],
+=======
+        "description": "Retrieve registered equipment definitions.",
+        "operationId": "list_equipment_equipment_get",
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -191,6 +202,7 @@
                 }
               }
             }
+<<<<<<< HEAD
           },
           "422": {
             "description": "Validation Error",
@@ -201,6 +213,8 @@
                 }
               }
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         }
       },
@@ -226,6 +240,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -242,6 +257,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -296,6 +313,7 @@
               "format": "uuid",
               "title": "Equipment Id"
             }
+<<<<<<< HEAD
           },
           {
             "name": "x-dev-user",
@@ -328,6 +346,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -385,6 +405,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -401,6 +422,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -437,6 +460,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/equipment/{equipment_id}/stock": {
       "get": {
         "tags": [
@@ -676,6 +700,8 @@
         }
       }
     },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "/assets": {
       "post": {
         "tags": [
@@ -699,6 +725,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -715,6 +742,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -758,6 +787,7 @@
         "operationId": "list_assets_assets_get",
         "parameters": [
           {
+<<<<<<< HEAD
             "name": "search",
             "in": "query",
             "required": false,
@@ -898,6 +928,8 @@
             }
           },
           {
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
             "name": "x-dev-user",
             "in": "header",
             "required": false,
@@ -912,6 +944,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -928,6 +961,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -958,6 +993,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/assets/lookup": {
       "get": {
         "tags": [
@@ -1034,6 +1070,8 @@
         }
       }
     },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "/assets/{asset_id}": {
       "get": {
         "tags": [
@@ -1067,6 +1105,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -1083,6 +1122,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -1140,6 +1181,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -1156,6 +1198,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -1192,6 +1236,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/assets/bulk": {
       "post": {
         "tags": [
@@ -1657,6 +1702,8 @@
         }
       }
     },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "/checkouts": {
       "post": {
         "tags": [
@@ -1680,6 +1727,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -1696,6 +1744,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -1898,6 +1948,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -1914,6 +1965,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -1973,6 +2026,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -1989,6 +2043,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2058,6 +2114,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2074,6 +2131,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -2100,6 +2159,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/maintenance/{request_id}/notes": {
       "post": {
         "tags": [
@@ -2185,6 +2245,8 @@
         }
       }
     },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     "/maintenance": {
       "post": {
         "tags": [
@@ -2208,6 +2270,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2224,6 +2287,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2258,6 +2323,7 @@
             }
           }
         }
+<<<<<<< HEAD
       },
       "get": {
         "tags": [
@@ -2385,6 +2451,8 @@
             }
           }
         }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       }
     },
     "/maintenance/{request_id}/recover": {
@@ -2420,6 +2488,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2436,6 +2505,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2505,6 +2576,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2521,6 +2593,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2590,6 +2664,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2606,6 +2681,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2675,6 +2752,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2691,6 +2769,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2760,6 +2840,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2776,6 +2857,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2845,6 +2928,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2861,6 +2945,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "requestBody": {
@@ -2930,6 +3016,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -2946,6 +3033,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -3029,6 +3118,7 @@
               ],
               "title": "X-Dev-User"
             }
+<<<<<<< HEAD
           },
           {
             "name": "authorization",
@@ -3045,6 +3135,8 @@
               ],
               "title": "Authorization"
             }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           }
         ],
         "responses": {
@@ -3070,6 +3162,7 @@
           }
         }
       }
+<<<<<<< HEAD
     },
     "/inventory-audits": {
       "post": {
@@ -6430,10 +6523,13 @@
           }
         }
       }
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     }
   },
   "components": {
     "schemas": {
+<<<<<<< HEAD
       "AssetAvailabilitySummary": {
         "properties": {
           "available": {
@@ -6537,6 +6633,8 @@
         ],
         "title": "AssetConditionSummary"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "AssetCreate": {
         "properties": {
           "nfc_tag_id": {
@@ -6590,6 +6688,7 @@
         ],
         "title": "AssetCreate"
       },
+<<<<<<< HEAD
       "AssetMissingReconcileCreate": {
         "properties": {
           "idempotency_key": {
@@ -6657,6 +6756,8 @@
         "title": "AssetMissingReportCreate",
         "description": "Payload to report an individual asset as missing.\n\nIdempotency Contract:\n`idempotency_key` is operation-scoped to missing reports. Retrying with the same\nkey and matching payload returns the existing incident record without repeating mutations."
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "AssetResponse": {
         "properties": {
           "id": {
@@ -6769,6 +6870,7 @@
         "type": "object",
         "title": "AssetUpdate"
       },
+<<<<<<< HEAD
       "AvailabilityStatus": {
         "type": "string",
         "enum": [
@@ -6981,6 +7083,8 @@
         ],
         "title": "CategoryRollup"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "CheckoutCreate": {
         "properties": {
           "asset_id": {
@@ -6998,6 +7102,7 @@
             "format": "date-time",
             "title": "Due At"
           },
+<<<<<<< HEAD
           "destination": {
             "anyOf": [
               {
@@ -7011,6 +7116,8 @@
             ],
             "title": "Destination"
           },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
           "notes": {
             "anyOf": [
               {
@@ -7033,6 +7140,7 @@
         ],
         "title": "CheckoutCreate"
       },
+<<<<<<< HEAD
       "CheckoutDestinationResponse": {
         "properties": {
           "checkout_id": {
@@ -7059,6 +7167,8 @@
         ],
         "title": "CheckoutDestinationResponse"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "CheckoutResponse": {
         "properties": {
           "id": {
@@ -7146,6 +7256,7 @@
         ],
         "title": "CheckoutResponse"
       },
+<<<<<<< HEAD
       "ConditionStatus": {
         "type": "string",
         "enum": [
@@ -7209,6 +7320,8 @@
         ],
         "title": "EquipmentBulkCreate"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "EquipmentCreate": {
         "properties": {
           "manufacturer": {
@@ -7238,8 +7351,12 @@
           "description": {
             "anyOf": [
               {
+<<<<<<< HEAD
                 "type": "string",
                 "maxLength": 4000
+=======
+                "type": "string"
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
               },
               {
                 "type": "null"
@@ -7410,8 +7527,12 @@
           "description": {
             "anyOf": [
               {
+<<<<<<< HEAD
                 "type": "string",
                 "maxLength": 4000
+=======
+                "type": "string"
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
               },
               {
                 "type": "null"
@@ -7470,6 +7591,7 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+<<<<<<< HEAD
       "HeartbeatResponse": {
         "properties": {
           "status": {
@@ -7508,6 +7630,8 @@
         "title": "HeartbeatResponse",
         "description": "Proof for the ESP32 that API, database, scanner service and credential all work."
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "HistoryDetail": {
         "properties": {
           "id": {
@@ -7808,6 +7932,7 @@
         ],
         "title": "HistoryPage"
       },
+<<<<<<< HEAD
       "InventoryAuditCancel": {
         "properties": {
           "expected_version": {
@@ -8709,6 +8834,8 @@
         ],
         "title": "LoanPolicyResponse"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "MaintenanceAssignmentCreate": {
         "properties": {
           "assignee_id": {
@@ -8723,7 +8850,10 @@
             "title": "Expected Version"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "assignee_id",
@@ -8746,7 +8876,10 @@
             "title": "Reason"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "expected_version",
@@ -8986,7 +9119,10 @@
             "title": "Issue Description"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "asset_id",
@@ -8995,6 +9131,7 @@
         ],
         "title": "MaintenanceIssueCreate"
       },
+<<<<<<< HEAD
       "MaintenanceNoteCreate": {
         "properties": {
           "expected_version": {
@@ -9049,6 +9186,8 @@
         ],
         "title": "MaintenancePageResponse"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "MaintenanceRecoveryCreate": {
         "properties": {
           "issue_description": {
@@ -9058,7 +9197,10 @@
             "title": "Issue Description"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "issue_description"
@@ -9080,7 +9222,10 @@
             "title": "Repair Notes"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "expected_version",
@@ -9088,6 +9233,7 @@
         ],
         "title": "MaintenanceRepairSubmission"
       },
+<<<<<<< HEAD
       "MaintenanceReportItem": {
         "properties": {
           "request_id": {
@@ -9283,6 +9429,8 @@
         ],
         "title": "MaintenanceReportPage"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "MaintenanceResponse": {
         "properties": {
           "id": {
@@ -9516,7 +9664,10 @@
             "title": "Notes"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "expected_version",
@@ -9534,13 +9685,17 @@
             "title": "Expected Version"
           }
         },
+<<<<<<< HEAD
         "additionalProperties": false,
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         "type": "object",
         "required": [
           "expected_version"
         ],
         "title": "MaintenanceVersionRequest"
       },
+<<<<<<< HEAD
       "MissingEventResponse": {
         "properties": {
           "id": {
@@ -10513,6 +10668,8 @@
         ],
         "title": "RegistrationStatus"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "ReturnCreate": {
         "properties": {
           "condition_status": {
@@ -10673,6 +10830,7 @@
         ],
         "title": "ReturnResponse"
       },
+<<<<<<< HEAD
       "ScanLogItem": {
         "properties": {
           "id": {
@@ -11444,6 +11602,8 @@
         ],
         "title": "StudentLookupResponse"
       },
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
       "TrackingType": {
         "type": "string",
         "enum": [
@@ -11494,4 +11654,8 @@
       }
     }
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

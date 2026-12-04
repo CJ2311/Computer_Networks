@@ -211,32 +211,49 @@ END; $$;
         _separate_privileges(connection, schema, table, guard)
 
 
+<<<<<<< HEAD
 
 def _separate_privileges(connection, schema, table, guard):
     op.execute(f"GRANT USAGE, CREATE ON SCHEMA {schema} TO {OWNER}, {WRITER}")
 
+=======
+def _separate_privileges(connection, schema, table, guard):
+    op.execute(f"GRANT USAGE ON SCHEMA {schema} TO {OWNER}, {WRITER}")
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     op.execute(f"REVOKE ALL ON TABLE {table} FROM {WRITER}, {RUNTIME}")
     op.execute(f"GRANT SELECT ON TABLE {table} TO {RUNTIME}")
     op.execute(f"GRANT INSERT, SELECT (entity_type, entity_id, entity_revision) ON TABLE {table} TO {WRITER}")
     op.execute(f"GRANT SELECT (id, role, is_active) ON {schema}.users TO {WRITER}")
+<<<<<<< HEAD
 
     op.execute(f"ALTER TABLE {table} OWNER TO {OWNER}")
     op.execute(f"REVOKE ALL ON FUNCTION {guard} FROM {RUNTIME}")
     op.execute(f"ALTER FUNCTION {guard} OWNER TO {OWNER}")
 
+=======
+    op.execute(f"ALTER TABLE {table} OWNER TO {OWNER}")
+    op.execute(f"REVOKE ALL ON FUNCTION {guard} FROM {RUNTIME}")
+    op.execute(f"ALTER FUNCTION {guard} OWNER TO {OWNER}")
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     for _, _, _, function, _ in SOURCES:
         qualified = f"{schema}.{function}()"
         op.execute(f"REVOKE ALL ON FUNCTION {qualified} FROM {RUNTIME}")
         op.execute(f"ALTER FUNCTION {qualified} OWNER TO {WRITER}")
+<<<<<<< HEAD
 
     # Remove temporary CREATE privileges after ownership transfers.
     op.execute(f"REVOKE CREATE ON SCHEMA {schema} FROM {OWNER}, {WRITER}")
 
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     _validate_object_acls(connection, schema, owner=OWNER, writer=WRITER)
     _validate_effective_privileges(connection, schema, table, guard)
 
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 def _validate_object_acls(connection, schema, *, owner, writer):
     table = f"{schema}.metadata_audit_events"
     params = {"table": table, "owner": owner, "writer": writer, "runtime": RUNTIME}

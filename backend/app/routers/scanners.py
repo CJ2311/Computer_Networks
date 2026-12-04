@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """ESP32 scanner endpoints and dashboard scanner management.
 
 Device endpoints (Authorization: Scanner <uuid>.<secret>):
@@ -35,10 +36,26 @@ router = APIRouter(tags=["Equipment scanners"])
 staff = require_roles(UserRole.FACULTY, UserRole.LAB_ASSISTANT)
 faculty = require_roles(UserRole.FACULTY)
 NO_STORE = {"Cache-Control": "no-store", "Pragma": "no-cache"}
+=======
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
+
+from backend.app.auth.dependencies import require_roles
+from backend.app.auth.scanners import require_scanner, require_capture_secret
+from backend.app.database import get_inventory_write_db
+from backend.app.models.user import UserRole
+from backend.app.schemas.scanners import ScanSubmit, ScanQuery, ScanReceipt, ScanPage
+from backend.app.services.scanners import ingest_scan, read_scans, ERRORS
+
+router = APIRouter(tags=["Equipment scanners"])
+staff = require_roles(UserRole.FACULTY, UserRole.LAB_ASSISTANT)
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 
 
 def _response(outcome):
     if outcome["status"] != 200:
+<<<<<<< HEAD
         status_code, detail = ERRORS[outcome["error"]]
         raise HTTPException(status_code, detail, headers={"Retry-After": "60"} if status_code == 429 else None)
     return outcome["data"]
@@ -51,11 +68,19 @@ def device_heartbeat(credential=Depends(require_scanner), db=Depends(get_invento
     return _response(heartbeat(db, credential))
 
 
+=======
+        status, detail = ERRORS[outcome["error"]]
+        raise HTTPException(status, detail, headers={"Retry-After": "60"} if status == 429 else None)
+    return outcome["data"]
+
+
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 @router.post("/device-scans", response_model=ScanReceipt)
 def submit_scan(data: ScanSubmit, credential=Depends(require_scanner), db=Depends(get_inventory_write_db)):
     return _response(ingest_scan(db, data, credential))
 
 
+<<<<<<< HEAD
 # ------------------------------------------------------------------- staff
 @router.get("/scanners", response_model=ScannerListResponse)
 def scanners(actor=Depends(staff), db=Depends(get_inventory_write_db)):
@@ -113,3 +138,9 @@ def scans(
             if row:
                 item.asset_code, item.availability_status, item.equipment_id, item.equipment_name = row[1], row[2], row[3], row[4]
     return page
+=======
+@router.post("/scan-sessions/{session_id}/events", response_model=ScanPage)
+def query_scans(session_id: UUID, data: ScanQuery, actor=Depends(staff),
+                digest=Depends(require_capture_secret), db=Depends(get_inventory_write_db)):
+    return _response(read_scans(db, session_id, data, actor, digest))
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

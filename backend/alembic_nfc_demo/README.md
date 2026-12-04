@@ -5,7 +5,11 @@ The NFC deployment entry point is alembic_nfc_demo.ini. It loads its own env.py
 and discovers revisions in backend/alembic/versions. The staged demo runner is
 pinned to the original seven-revision baseline `d6f2b8a931c0`; that directory
 also contains the later additive student NFC revision. The application runner
+<<<<<<< HEAD
 uses both version directories and targets `a1f3c5e7b902`.
+=======
+uses both version directories and targets `f6c1a8d420be`.
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 No revisions are copied and no production ownership checks are changed.
 
 Programmatic callers must select Config("alembic_nfc_demo.ini") and supply:

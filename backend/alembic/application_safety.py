@@ -7,9 +7,15 @@ from sqlalchemy import inspect, text
 from backend.app.base import Base
 from scripts import deploy_nfc_demo as baseline
 
+<<<<<<< HEAD
 HEAD="a1f3c5e7b902"
 PREVIOUS_REVISIONS={"d7e2f9a410bc","f6c1a8d420be","e8a4c2d190ab","c7d3e91024ab","f1a6b8c920de","b2d4e6f810ac","c3a7e9b120df","a9c2e4f610bd",}
 SCANNER_TABLES={"equipment_scanners","scanner_scan_log","student_nfc_cards"}
+=======
+HEAD="f6c1a8d420be"
+PREVIOUS_REVISIONS={"e8a4c2d190ab", "c7d3e91024ab", "f1a6b8c920de", "b2d4e6f810ac", "c3a7e9b120df", "a9c2e4f610bd"}
+SCANNER_TABLES={"equipment_scanners","scanner_scan_events","student_nfc_cards"}
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 TABLES={"external_identities","equipment_loan_policies","loan_destinations","quantity_loans","stock_ledger","overdue_reminders","missing_equipment_incidents","missing_equipment_events"}|SCANNER_TABLES
 FUNCTIONS={"stock_history_protect","stock_change_capture","operations_no_delete","quantity_loan_guard","quantity_ledger_consistency",
            "checkout_history_guard","missing_incident_history_guard"}
@@ -57,11 +63,16 @@ def verify_application(c,settings):
         OR has_table_privilege('inventory_app',:users,'DELETE,TRUNCATE,TRIGGER')
         OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
             WHERE n.nspname=:schema AND c.relkind='r' AND pg_get_userbyid(c.relowner)<>
+<<<<<<< HEAD
                 CASE WHEN c.relname IN ('external_identities','equipment_loan_policies','loan_destinations','quantity_loans','stock_ledger','overdue_reminders','equipment_stock','metadata_audit_events','missing_equipment_incidents','missing_equipment_events','equipment_scanners','scanner_scan_log','student_nfc_cards')
+=======
+                CASE WHEN c.relname IN ('external_identities','equipment_loan_policies','loan_destinations','quantity_loans','stock_ledger','overdue_reminders','equipment_stock','metadata_audit_events','missing_equipment_incidents','missing_equipment_events','equipment_scanners','scanner_scan_events','student_nfc_cards')
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
                      THEN 'inventory_metadata_audit_owner' ELSE 'inventory_migrator' END)
         OR EXISTS(SELECT 1 FROM pg_database WHERE datname=current_database()
             AND pg_get_userbyid(datdba) IN ('inventory_app','inventory_metadata_audit_writer'))
         OR EXISTS(SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+<<<<<<< HEAD
             WHERE n.nspname=:schema AND c.relkind NOT IN ('r','i')
             -- The only permitted sequence: the scan log's identity sequence, owned
             -- by the protected owner and attached to scanner_scan_log.id.
@@ -73,14 +84,23 @@ def verify_application(c,settings):
                     WHERE a.grantee<>c.relowner)))
         OR EXISTS(SELECT 1 FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace
             WHERE n.nspname=:schema AND t.typrelid=0 AND t.typelem=0)"""),dict(schema=schema,users=f"{q}.users",scan_log=f"{q}.scanner_scan_log")):
+=======
+            WHERE n.nspname=:schema AND c.relkind NOT IN ('r','i'))
+        OR EXISTS(SELECT 1 FROM pg_type t JOIN pg_namespace n ON n.oid=t.typnamespace
+            WHERE n.nspname=:schema AND t.typrelid=0 AND t.typelem=0)"""),dict(schema=schema,users=f"{q}.users")):
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
         raise RuntimeError("Unsafe application source or schema privileges")
     routines=c.execute(text("SELECT proname,pronargs,prorettype='trigger'::regtype FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname=:schema"),dict(schema=schema)).all()
     known={"maintenance_history_no_rewrite","maintenance_request_guard","maintenance_asset_hold_guard","checkout_identifier_snapshots",
            "metadata_audit_protect","metadata_audit_equipment_change","metadata_audit_asset_change",
            "inventory_audit_parent_guard","inventory_audit_child_guard","inventory_audit_no_rewrite"}|FUNCTIONS
     expected_routines = {(name,0,True) for name in known} | {("borrower_resolve_or_create",4,False)}
+<<<<<<< HEAD
     expected_routines |= {("scanner_ingest",5,False),("scanner_heartbeat",2,False),("scanner_admin",4,False),
                           ("scanner_list",1,False),("scanner_read_events",5,False)}
+=======
+    expected_routines |= {("scanner_ingest",6,False),("scanner_read_events",5,False)}
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
     expected_routines |= {("student_nfc_manage",4,False)}
     if {(r[0],r[1],r[2]) for r in routines}!=expected_routines:
         raise RuntimeError("Unexpected application routine catalog")

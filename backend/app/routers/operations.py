@@ -9,9 +9,13 @@ from backend.app.models.user import UserRole
 from backend.app.models.operations import StockLedger, EquipmentLoanPolicy, LoanDestination
 from backend.app.models.equipment import Equipment
 from backend.app.schemas.operations import QuantityLoanCreate, QuantityReturnCreate, QuantityLoanResponse, QuantityLoanPage, LoanPolicyInput, LedgerResponse
+<<<<<<< HEAD
 from backend.app.schemas.operations import LoanPolicyResponse, CheckoutDestinationResponse, StudentLookupResponse, StaffSummaryResponse
 from backend.app.models.user import User
 from sqlalchemy import or_
+=======
+from backend.app.schemas.operations import LoanPolicyResponse, CheckoutDestinationResponse, StudentLookupResponse
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 from backend.app.services.quantity_loans import issue_quantity, return_quantity, list_quantity, set_policy
 from backend.app.services.borrowing_history import get_borrowing_history
 from fastapi import HTTPException
@@ -95,6 +99,7 @@ def destination(checkout_id: UUID,db=Depends(get_db),actor=Depends(readers)):
 def student_lookup(college_id: str=Query(min_length=1,max_length=50,pattern=r"^[^\x00]+$"),db=Depends(get_db),actor=Depends(staff)):
     user=lookup_borrower(db,college_id)
     return dict(id=user.id,college_id=user.college_id,full_name=user.full_name)
+<<<<<<< HEAD
 
 
 def _like(value: str) -> str:
@@ -127,3 +132,5 @@ def list_staff(db=Depends(get_db), actor=Depends(readers)):
     rows = db.scalars(select(User).where(User.role.in_(("FACULTY", "LAB_ASSISTANT")), User.is_active.is_(True))
                       .order_by(User.full_name, User.id).limit(200)).all()
     return [dict(id=u.id, college_id=u.college_id, full_name=u.full_name, role=u.role) for u in rows]
+=======
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10

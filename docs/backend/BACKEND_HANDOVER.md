@@ -77,7 +77,11 @@ they are not staff bearer tokens or the student-writer allowlist.
 
 ## 6. Database and migration overview
 
+<<<<<<< HEAD
 The current application head is `a1f3c5e7b902` (persistent scanner authentication), after `d7e2f9a410bc` and `f6c1a8d420be`. The original staged demo runner
+=======
+The current application head is `f6c1a8d420be`. The original staged demo runner
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 remains pinned to `d6f2b8a931c0`. Application extensions add operations, missing
 equipment, borrower resolution, scanner ingestion, history guards, the NFC merge
 `a9c2e4f610bd`, and the final NFC lock-time correction.
@@ -122,6 +126,7 @@ Never expose development authentication through a proxy.
 
 ## 10. Scanner and student NFC workflows
 
+<<<<<<< HEAD
 Equipment scanners use a persistent device credential,
 `Authorization: Scanner <uuid>.<device-secret>`, for `POST /device-heartbeat` and
 `POST /device-scans`. There are no capture sessions (removed in `a1f3c5e7b902`).
@@ -129,6 +134,14 @@ Staff register, rename, revoke and rotate scanners in the dashboard (Scanners pa
 the secret is shown once. Every scan is kept in a persistent log that staff read with
 `GET /scans`. Persist device sequence numbers across restarts and retry uncertain
 scans with identical IDs/payloads.
+=======
+Equipment scanners use `Authorization: Scanner <uuid>.<device-secret>` with
+`POST /device-scans`. A trusted operator provisions the scanner and a short-lived
+staff-owned capture session. The device receives the session UUID; only the staff
+dashboard receives its capture secret. Staff polls `POST /scan-sessions/{id}/events`
+with bearer authentication and `X-Scan-Session-Token`. Persist device sequence
+numbers across restarts and retry uncertain scans with identical IDs/payloads.
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 Scans only resolve existing equipment; they never issue a loan automatically.
 See [SCANNER_PROVISIONING.md](SCANNER_PROVISIONING.md).
 
@@ -179,7 +192,11 @@ have NULL email. An uncertain SMTP attempt requires reconciliation, not automati
 - 413/400: check body size or malformed/duplicate Content-Length; align proxy limits.
 - 503: check provider/configuration/database availability privately; reconcile uncertain writes before retrying.
 - NFC 503: confirm approved profile and separate writer/server secrets; never enable an unreviewed card profile.
+<<<<<<< HEAD
 - Scanner offline: check Wi-Fi, `FASTAPI_BASE_URL`, firewall, `GET /health/ready` and the scanner's authentication status on the Scanners page.
+=======
+- Empty scanner page: check session ownership, expiry, capture secret, cursor and 120-second event TTL.
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 - Windows subprocess decoding: runner captures both pipes as UTF-8 with replacement for malformed bytes.
 
 Redact tokens, session headers, UIDs, payloads and bodies from logs. Do not expose
@@ -209,7 +226,11 @@ and the reviewed disposable harness, never host databases or legacy integration 
 
 The final isolated PostgreSQL verification reported by the project owner succeeded:
 **312 passed, 0 failed, 0 skipped, exit code 0**. Fresh migrations through
+<<<<<<< HEAD
 `f6c1a8d420be` (the head at that time; current head is `a1f3c5e7b902`) and populated upgrades were verified, along with student NFC, scanner
+=======
+`f6c1a8d420be` and populated upgrades were verified, along with student NFC, scanner
+>>>>>>> 39507242e1bab4a996e0d62bb668bcc581d6dd10
 security, inventory, checkout/return, maintenance, reporting and concurrency.
 Disposable containers, volumes and networks were cleaned up successfully; protected
 host databases were untouched. These are supplied completed-run results, not a new
